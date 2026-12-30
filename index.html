@@ -1637,7 +1637,7 @@ scene["Hot Box"]=(c,p,t)=>{
 const dream=document.createElement("canvas"),dreamG=dream.getContext("2d");
 function farGone(c,t){ // soft light bleeding out of everything, and a slow second image that never quite lines up
   const w=Math.max(40,Math.round(W/9)),h=Math.max(24,Math.round(H/9));if(dream.width!==w||dream.height!==h){dream.width=w;dream.height=h}dreamG.globalAlpha=1;dreamG.drawImage(cv,0,0,w,h);c.save();c.imageSmoothingEnabled=true;c.globalAlpha=.4*slo;c.drawImage(dream,0,0,W,H);c.globalCompositeOperation="screen";c.globalAlpha=.2*slo;c.drawImage(dream,-W*.02,-H*.02,W*1.04,H*1.04);c.globalCompositeOperation="source-over";
-  if(!STICK&&!calm){const z=1.012+.01*Math.sin(t*.37),dx=Math.sin(t*.43)*H*.012,dy=Math.cos(t*.31)*H*.007;c.globalAlpha=.2*slo;c.drawImage(cv,-W*(z-1)/2+dx,-H*(z-1)/2+dy,W*z,H*z)}
+  if(!STICK&&!calm&&!PHONE){const z=1.012+.01*Math.sin(t*.37),dx=Math.sin(t*.43)*H*.012,dy=Math.cos(t*.31)*H*.007;c.globalAlpha=.2*slo;c.drawImage(dream,-W*(z-1)/2+dx,-H*(z-1)/2+dy,W*z,H*z)}
   c.globalAlpha=slo;const q=c.createRadialGradient(W/2,H*.5,H*.3,W/2,H*.5,Math.hypot(W,H)*.56);q.addColorStop(0,"rgba(110,50,140,.1)");q.addColorStop(1,"rgba(22,6,38,.62)");c.fillStyle=q;c.fillRect(0,0,W,H);c.restore()}
 function seatBack(c,x,p){const a=rgb(blend([25,25,30],p[0],.12)),b=rgb(blend([40,40,48],p[1],.08));c.fillStyle="#1a1a1f";c.fillRect(x-H*.035,H*.6,H*.012,H*.09);c.fillRect(x+H*.023,H*.6,H*.012,H*.09);c.fillStyle=a;c.beginPath();c.roundRect(x-H*.205,H*.672,H*.41,H*.5,H*.075);c.fill();c.strokeStyle="rgba(236,34,48,.85)";c.lineWidth=2;c.stroke();c.fillStyle=b;c.beginPath();c.roundRect(x-H*.145,H*.715,H*.29,H*.4,H*.05);c.fill();c.strokeStyle="rgba(236,34,48,.6)";c.lineWidth=1.6;c.stroke();c.strokeStyle="rgba(236,34,48,.6)";c.lineWidth=1.4;for(let i=1;i<5;i++){c.beginPath();c.moveTo(x-H*.145+i*H*.058,H*.725);c.lineTo(x-H*.145+i*H*.058,H);c.stroke()}c.fillStyle=a;c.beginPath();c.roundRect(x-H*.088,H*.562,H*.176,H*.082,H*.03);c.fill();c.strokeStyle="rgba(236,34,48,.85)";c.stroke()}
 const CARASH=[4.3,23.64,36.5,54.1],carAsh=()=>{const T=carT%64.15,a=CARASH.find(a=>T>=a&&T<a+4.6);if(a!=null)return{p:T-a,q:T-a-1.9};const nx=CARASH.find(a=>a>T);return{p:-1,q:-Math.min(21,(nx??CARASH[0]+64.15)+1.9-T)}};
@@ -1647,7 +1647,7 @@ function ashCup(c){ // a wide, shallow cup on the dash, filling up as the songs 
   c.save();c.beginPath();c.ellipse(x,y-u*31,u*53,u*9.4,0,0,7);c.clip();c.fillStyle="#6d6a6a";c.beginPath();c.ellipse(x,y-u*(25+full*3),u*(20+full*28),u*(4+full*6),0,0,7);c.fill();c.fillStyle="#b9b5b3";for(let i=0;i<16;i++){c.beginPath();c.ellipse(x+(rnd[i]-.5)*u*(34+full*52),y-u*(26+full*4+rnd[i+20]*5),u*(2+rnd[i+40]*3),u*1.7,i,0,7);c.fill()}c.restore();
   const q=c.createLinearGradient(x-u*56,0,x+u*56,0);q.addColorStop(0,"#5e1018");q.addColorStop(.35,"#d8323c");q.addColorStop(1,"#4a0c14");c.fillStyle=q;c.beginPath();c.moveTo(x-u*56,y-u*31);c.quadraticCurveTo(x-u*50,y-u*4,x-u*30,y);c.lineTo(x+u*30,y);c.quadraticCurveTo(x+u*50,y-u*4,x+u*56,y-u*31);c.ellipse(x,y-u*31,u*56,u*11,0,0,Math.PI);c.fill();c.strokeStyle="rgba(255,206,170,.7)";c.lineWidth=u*2.4;c.beginPath();c.ellipse(x,y-u*31,u*56,u*11,0,0,7);c.stroke()}
 function sitter(c,x,y,d,hair,reach,has,p,t,k,up=0,tn=0,who=0,off=0){ // seen from behind; d points toward the other seat
-  const x0=x;x+=off;const u=H*.001,ex=carHands(who,x,y,d,t),lol=laughing(who),cg=coughing(who),lean=-d*(.15+.014*Math.sin(t*.5+who))*slo*(1-tn*.6),sink=H*(.07+.005*Math.sin(t*.62+who*2))*slo;if(off&&Math.abs(off)>H*.62){seatBack(c,x0,p);return}const nd=k?nodOf(k):NOD,rim="rgba(255,190,122,.6)",skin=rgb(blend(hair==="twists"?DJS:[72,43,28],p[0],.12)),ink=k?rgb(crew.here>0&&crew.kind?blend(FITS[crew.fit].top,p[0],.35):[54,58,42]):djTone(p,.1).top,line=(w=2)=>{c.strokeStyle=rim;c.lineWidth=w;c.stroke()};
+  const x0=x;x+=off;const u=H*.001,ex=carHands(who,x,y,d,t),lol=laughing(who),cg=coughing(who),lean=-d*(.12+.022*Math.sin(t*1.05+who))*slo*(1-tn*.6),sink=H*(.06+.007*Math.sin(t*1.25+who*2))*slo;if(off&&Math.abs(off)>H*.62){seatBack(c,x0,p);return}const nd=k?nodOf(k):NOD,rim="rgba(255,190,122,.6)",skin=rgb(blend(hair==="twists"?DJS:[72,43,28],p[0],.12)),ink=k?rgb(crew.here>0&&crew.kind?blend(FITS[crew.fit].top,p[0],.35):[54,58,42]):djTone(p,.1).top,line=(w=2)=>{c.strokeStyle=rim;c.lineWidth=w;c.stroke()};
   c.save();if(sink>.2){c.translate(x,H*.7+sink);c.rotate(lean);c.translate(-x,-H*.7)}if(lol)c.translate(0,-Math.abs(Math.sin(peek.t*6.5+who))*u*7*lol);if(cg){c.translate(x,y+u*150);c.rotate(d*.05*cg);c.translate(-x,-y-u*150+u*11*cg)}c.lineCap="round";c.lineJoin="round";c.fillStyle=ink;c.beginPath();c.moveTo(x-u*185,H*.86);c.quadraticCurveTo(x-u*180,H*.63,x-u*70,H*.598);c.lineTo(x+u*70,H*.598);c.quadraticCurveTo(x+u*180,H*.63,x+u*185,H*.86);c.fill();line();if(hair==="twists"){c.strokeStyle="rgba(110,110,124,.6)";c.lineWidth=1.8;c.beginPath();c.moveTo(x-u*138,H*.652);c.quadraticCurveTo(x,H*.684,x+u*138,H*.652);c.stroke()}
   const sh=[x+d*u*132,H*.665],rest=[x+d*u*168,H*.78],mix2=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],th0=Math.PI-tn*2.62,front=tn>.42,side=Math.sin(th0),lipB=front?[x+d*u*(26*tn+66*Math.sin(th0+.1)),y+u*55+nd*u*9]:[x+d*u*(hair==="afro"?120-50*tn/.42:80+26*tn),y+u*48+nd*u*9],give=[W/2,H*.588],th=.06+reach*1.42,ca=has&&!front&&Math.abs(off)<1?carAsh():null,am=ca&&ca.p>=0?ez((ca.p-.7)/.85)*(1-ez((ca.p-2.8)/.9)):0,au=ca&&ca.p>=0?ez(ca.p/.7)*(1-ez((ca.p-3.7)/.85)):0,dr0=front?[d*Math.max(.42,side),.2]:[Math.cos(th)*d,-Math.sin(th)],drA=[dr0[0]+(d*.72-dr0[0])*am,dr0[1]+(.69-dr0[1])*am],drL=am?Math.hypot(...drA):1,dr=[drA[0]/drL,drA[1]/drL],from=(b,g2)=>[b[0]+dr[0]*u*28-d*u*12*Math.sin(th),b[1]+dr[1]*u*g2+u*12*Math.cos(th)];
   const eyeAt=e=>[x+d*u*(26*tn+77*Math.sin(th0+e*.42)),y+u*4+nd*u*9],dT=ex&&ex.drops,eye2=dT?ez((dT-3)/.4):0,E0=eyeAt(-1),E1=eyeAt(1),eyeP=mix2(E0,E1,eye2);if(dT!=null)ex.to=[eyeP[0]+d*u*20,eyeP[1]-u*74];
@@ -1775,12 +1775,12 @@ function ventStream(c,t){ // smoke pulled across the cabin and out through the g
 }
 function clouds(){if(cloudTex)return cloudTex;const k=document.createElement("canvas"),w=k.width=1024,h=k.height=512,x=k.getContext("2d");for(let i=0;i<120;i++){const X=Math.random()*w,Y=h*(.12+Math.random()*.76),r=50+Math.random()*95,a=.07+Math.random()*.13,v=214+Math.random()*34|0;for(const o of[-w,0,w]){const q=x.createRadialGradient(X+o,Y,0,X+o,Y,r);q.addColorStop(0,`rgba(${v},${v-6},${v-10},${a})`);q.addColorStop(.55,`rgba(${v},${v-6},${v-10},${a*.55})`);q.addColorStop(1,`rgba(${v},${v-6},${v-10},0)`);x.fillStyle=q;x.fillRect(X+o-r,Y-r,r*2,r*2)}}return cloudTex=k}
 const carSmoke=()=>Math.pow(fog,1.25)*.96;
-function smokeLayer(c,k,car,p,t){
+function smokeLayer(c,k,car,p,t,veil){
   if(k<.012)return;const T=clouds(),A=c.globalAlpha;c.save();c.fillStyle=rgb(blend(car?blend([172,164,184],[112,72,138],slo):[196,194,196],p[1],car?.16:.22),Math.min(.78,k*(car?.52:.4)));c.fillRect(0,0,W,H);
-  for(const [sp,sc,y,a] of[[.011,1.25,-.12,.9],[-.017,1.7,-.3,.8],[.026,2.2,-.05,.6]]){const w=W*sc,h=H*sc*.95,x=((t*sp*W)%w+w)%w,Y=H*(y+Math.sin(t*.11+sc)*.04);c.globalAlpha=A*Math.min(1,k*a*(car?1.15:1));c.drawImage(T,x-w,Y,w,h);if(x<W)c.drawImage(T,x,Y,w,h)}c.restore();
+  for(const [sp,sc,y,a] of[[.011,1.25,-.12,.9],[-.017,1.7,-.3,.8],[.026,2.2,-.05,.6]].slice(0,veil?STICK?1:2:STICK&&car?2:3)){const w=W*sc,h=H*sc*.95,x=((t*sp*W)%w+w)%w,Y=H*(y+Math.sin(t*.11+sc)*.04);c.globalAlpha=A*Math.min(1,k*a*(car?1.15:1));c.drawImage(T,x-w,Y,w,h);if(x<W)c.drawImage(T,x,Y,w,h)}c.restore();
 }
 function hazeOver(c,v,p,t){ // in the car most of it hangs behind the seats, with a thin veil in front, so the two of them never vanish in it
-  const car=v==="Hot Box";smokeLayer(c,car?Math.min(.3+.1*slo,carSmoke()*.3):Math.min(.5,fog*(GROUPV.has(v)?1:v===vibe?fogDuo:0)*.42),car,p,t);if(car&&vent.want)ventStream(c,t);
+  const car=v==="Hot Box";smokeLayer(c,car?Math.min(.3+.1*slo,carSmoke()*.3):Math.min(.5,fog*(GROUPV.has(v)?1:v===vibe?fogDuo:0)*.42),car,p,t,car);if(car&&vent.want)ventStream(c,t);
 }
 /* the car's own version of the record player: it shrinks into a head unit on the dash */
 let carK=0,carT=0,tapK=0,deckKey="";
@@ -1800,7 +1800,7 @@ let slo=0; // slo: how far gone they are, 0 to 1
 function peekStep(dt,still){
   const key=fogKey+"#"+carRun;if(peek.key!==key){peek.key=key;peek.who=0;peek.gap=0;peek.plan=PLAN[stage()].slice();fed=false;wash=0;djCool=stage()>2}peek.gap-=dt;
   const w=peek.who,q=carQ(carT),eat=fed&&!w&&dj.at==="rest";for(const i of[0,1]){const on=eat&&(i?q>7.4&&q<11.6:q<4.7||q>14.3);eatK[i]+=((on?1:0)-eatK[i])*Math.min(1,dt*2.6)}
-  if(w){peek.t+=dt;if(w===4&&peek.t>1.75)djCool=true;if(w===5&&peek.t>2.4)wash=Math.min(1,wash+dt/2.2);if(w===6&&peek.t>13)fed=true;if(peek.t>LOOKFOR[w]){peek.who=0;peek.gap=w===4?5:w===5?.4:11}return}
+  if(w){peek.t+=dt*(w===9?1.12:1.25);if(w===4&&peek.t>1.75)djCool=true;if(w===5&&peek.t>2.4)wash=Math.min(1,wash+dt/2.2);if(w===6&&peek.t>13)fed=true;if(peek.t>LOOKFOR[w]){peek.who=0;peek.gap=w===4?5:w===5?.4:11}return}
   if(vibe!=="Hot Box"||carK<1||dj.at!=="rest"||vent.want||!still||peek.gap>0||!peek.plan.length)return;const f=songShare(),Q=carQ(carT),free=w=>w===7?Q<4.7||Q>14.3:w===8?Q>7.4&&Q<11.6:true,z=peek.plan.findIndex(([a,w])=>f>=a&&free(w)); // nobody coughs with it still in his mouth: that waits until the other one is holding
   if(z<0)return;const [at,who]=peek.plan[z];
   peek.plan.splice(z,1);if(who===6?f>.4:who>6?f>.93:f>at+.3||f>.95){if(who===4)djCool=true;if(who===6)fed=true;return}peek.who=who;peek.t=0;
@@ -1863,8 +1863,8 @@ function eyeWorld(dt){
   if(T>=0)handover(T,u);
   if(T>7)lid.fresh=run;const [a,b]=LIDS[st]||LIDS[6],want=T>5&&T<9.5||T>=9.5?.0:lid.fresh===run&&st===3?.02+.13*Math.max(0,(f-.3)/.7):a+(b-a)*f;lid.c+=(want-lid.c)*Math.min(1,dt*(want<lid.c?1.6:.5));
   // blinks: a quick one at first, half a second and more by the end. Now and then the eyes sink, catch themselves and come back up
-  let blink=0,sag=0;if(!calm&&T<0){const heavy=Math.min(1,lid.c/.4);if(lid.b<0&&(lid.next-=dt)<0){lid.b=0;lid.len=.26+heavy*.95}if(lid.b>=0){lid.b+=dt;const q=lid.b/lid.len;blink=bump(q,0,.38,.5,1);if(q>1){lid.b=-1;lid.next=32+Math.random()*16}}
-    if(st>=2&&lid.n<0&&(lid.nod-=dt)<0)lid.n=0;if(lid.n>=0){lid.n+=dt;sag=(.1+.24*heavy)*ez(lid.n/3)*(1-ez((lid.n-3.7)/.45));if(lid.n>4.2){lid.n=-1;lid.nod=70+Math.random()*30}}}
+  let blink=0,sag=0;if(!calm&&T<0){const heavy=Math.min(1,lid.c/.4);if(lid.b<0&&(lid.next-=dt)<0){lid.b=0;lid.len=.24+heavy*.4}if(lid.b>=0){lid.b+=dt;const q=lid.b/lid.len;blink=bump(q,0,.38,.5,1);if(q>1){lid.b=-1;lid.next=32+Math.random()*16}}
+    if(st>=2&&lid.n<0&&(lid.nod-=dt)<0)lid.n=0;if(lid.n>=0){lid.n+=dt*1.4;sag=(.1+.24*heavy)*ez(lid.n/3)*(1-ez((lid.n-3.7)/.45));if(lid.n>4.2){lid.n=-1;lid.nod=70+Math.random()*30}}}
   if(T>=0)blink=Math.max(...DROPS.map(d=>.96*bump(T,d,d+.1,d+.2,d+.75)),.9*bump(T,7.7,7.82,7.88,8.1),.9*bump(T,8.25,8.36,8.42,8.62));
   const soft=Math.min(.75,sag*1.5+Math.max(0,lid.c-.2)*.6*(st<5?1:.4));if(soft>.05)blurView(soft*.55);
   blink=Math.max(blink,spotStep(dt));lids(Math.min(1,(lid.c+sag)*(1-blink)+blink)*C);
@@ -1896,7 +1896,7 @@ function handover(T,u){ // the bottle comes back, you look up, one drop in each 
 }
 function carStep(dt){
   carK=Math.max(0,Math.min(1,carK+(vibe==="Hot Box"&&W>H*1.05?dt:-dt)/1.3));const q=carQ(carT),busy=dj.at!=="rest"&&vibe==="Hot Box",still=carAsh().p<0&&(q<.9||q>3.1&&q<3.85||q>8.45&&q<8.9||q>10.45&&q<10.85);
-  slo+=((vibe==="Hot Box"&&stage()>4?1:0)-slo)*Math.min(1,dt*.4);peekStep(dt,still);if(!((busy||peek.who)&&still))carT+=dt*mv*(1-.3*slo);tapK+=((busy&&still&&dj.at!=="come"&&dj.at!=="go"?1:0)-tapK)*Math.min(1,dt*3.6);
+  slo+=((vibe==="Hot Box"&&stage()>4?1:0)-slo)*Math.min(1,dt*.4);peekStep(dt,still);if(!((busy||peek.who)&&still))carT+=dt*mv*(still?.74:1.4);tapK+=((busy&&still&&dj.at!=="come"&&dj.at!=="go"?1:0)-tapK)*Math.min(1,dt*3.6);
   const on=carK>.6;document.body.classList.toggle("car",on);if(on){const b=radioBox(),k=[b.lx,b.by,b.lw,b.bh].map(v=>v.toFixed(1)).join();if(k!==deckKey){deckKey=k;const s=$("deck").style;["--rx","--ry","--rw","--rh"].forEach((n,i)=>s.setProperty(n,k.split(",")[i]+"px"))}}
 }
 function radioFace(a){ // chassis, screen, lit display, knobs; the record is drawn into the screen after this
@@ -2487,7 +2487,7 @@ function lowBars(){ // upright phone: the sound, under the song
 }
 function frame(now){
   if(STICK&&now-last<30){requestAnimationFrame(frame);return}
-  const dt=Math.min(.05,(now-last)/1000||.016);last=now;time+=dt;analyse(dt);try{draw[mode](dt);if(UP)lowBars()}catch(x){size();if(!frame.told){frame.told=1;console.warn(x)}} // one bad frame never stops the show
+  const dt=Math.min(.11,(now-last)/1000||.016);last=now;time+=dt;analyse(dt);try{draw[mode](dt);if(UP)lowBars()}catch(x){size();if(!frame.told){frame.told=1;console.warn(x)}} // one bad frame never stops the show
   if(auto&&mode<3&&now-lastAuto>30000){lastAuto=now;setMode((mode+1)%3)}
   if(an&&quiet>4)note(source==="mic"?"I can’t hear anything. Turn the music up or check the microphone.":source==="app"?"No sound yet. Press play in Spotify.":"No sound yet. Press play in the tab you shared.");
   else if(!noteTimer)$("note").hidden=true;
