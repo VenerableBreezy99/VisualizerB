@@ -73,7 +73,7 @@ body.idle #bar:not(:focus-within){opacity:0;pointer-events:none}
 dialog{margin:auto;width:min(560px,92vw);background:#10131c;color:#f2efe8;border:1px solid #ffffff40;border-radius:16px;padding:26px}
 dialog::backdrop{background:#04050ab8}
 dialog h2{font-size:24px;margin-bottom:10px}dialog p{color:#c9ccd6}dialog ol{padding-left:22px}dialog .row{display:flex;gap:10px;margin-top:20px}
-#web label{display:block;font-size:14px;margin:14px 0 4px}#web input{width:100%;font:16px ui-monospace,Menlo,monospace;padding:12px;border-radius:10px;border:1px solid #ffffff40;background:#07090f;color:#fff}#web input:focus-visible{outline:3px solid #ffc27a}#web summary{cursor:pointer;margin:6px 0;color:#ffc27a}#web ol{padding-left:20px;font-size:15px}#web li{margin:7px 0}#web code{user-select:all;overflow-wrap:anywhere;background:#ffffff1a;padding:2px 6px;border-radius:5px}#webcopy{padding:4px 10px;font-size:13px}#web .src{margin-top:12px}
+#web label{display:block;font-size:14px;margin:14px 0 4px}#web input{width:100%;font:16px ui-monospace,Menlo,monospace;padding:12px;border-radius:10px;border:1px solid #ffffff40;background:#07090f;color:#fff}#web input:focus-visible{outline:3px solid #ffc27a}#web summary{cursor:pointer;margin:6px 0;color:#ffc27a}#web ol{padding-left:20px;font-size:15px}#web li{margin:7px 0}#web code{user-select:all;overflow-wrap:anywhere;background:#ffffff1a;padding:2px 6px;border-radius:5px}#webown{display:block;margin:10px auto 0;background:none;border:0;color:#c3c5cf;font:14px inherit;font-family:inherit;text-decoration:underline;padding:10px;cursor:pointer}#webcopy{padding:4px 10px;font-size:13px}#web .src{margin-top:12px}
 #tvurl{font-size:clamp(22px,4.4vw,31px);font-weight:700;background:#f2efe8;color:#07090f;border-radius:10px;padding:12px 16px;margin-top:12px;user-select:all;overflow-wrap:anywhere}
 body.tv #bar,body.tv #pick,body.tv #more{display:none!important}
 #safe{position:fixed;padding-left:env(safe-area-inset-left);visibility:hidden}
@@ -115,7 +115,7 @@ body.up #note{top:calc(var(--t) + 12px);width:max-content}
 <button class="src" id="nosound" hidden><b>Just the record</b><span>Covers, vibes and controls with a stand-in beat. No screen share.</span></button>
 <button class="src" id="mic"><b>Microphone</b><span>Hears whatever is playing in the room, including the Spotify app.</span></button>
 <button class="src" id="demo"><b>Demo</b><span>No music needed. Just see the looks.</span></button>
-<div id="web" hidden><details id="websteps"><summary>First time? Set up takes about 5 minutes</summary><ol><li>Go to <b>developer.spotify.com/dashboard</b>, sign in and create an app. Tick <b>Web API</b>.</li><li>For its Redirect URI, use this address exactly: <code id="webhome"></code> <button id="webcopy" type="button">Copy</button></li><li>Copy the app’s <b>Client ID</b> and paste it below.</li></ol></details><label for="webid">Spotify Client ID</label><input id="webid" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button class="src main" id="webgo"><b>Connect Spotify</b><span>You’ll sign in on Spotify’s own page, then come right back.</span></button></div>
+<div id="web" hidden><details id="websteps"><summary>First time? Set up takes about 5 minutes</summary><ol><li>Go to <b>developer.spotify.com/dashboard</b>, sign in and create an app. Tick <b>Web API</b>.</li><li>For its Redirect URI, use this address exactly: <code id="webhome"></code> <button id="webcopy" type="button">Copy</button></li><li>Copy the app’s <b>Client ID</b> and paste it below.</li></ol></details><label for="webid">Spotify Client ID</label><input id="webid" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button class="src main" id="webgo"><b>Connect Spotify</b><span>You’ll sign in on Spotify’s own page, then come right back.</span></button><button id="webown" type="button" hidden>Use my own Client ID instead</button></div>
 <div id="filehint" hidden>This is the browser-tab version, so it has no playback buttons, song info or automatic covers. For those, double-click <b>Spotify Visualizer</b> on your Desktop, or <a href="http://127.0.0.1:8765/">open it here</a> if it’s already running.</div>
 <div id="msg" role="status"></div>
 </div></main>
@@ -2311,7 +2311,7 @@ $("s-up").onclick=()=>$("song-file").click();$("song-file").onchange=e=>{const f
 $("s-mic").onclick=()=>hold6(()=>begin(source==="mic"?"off":"mic"));$("s-beat").onclick=()=>hold6(()=>begin(source==="beat"?"off":"beat"));
 async function hold6(run){const v=vibe;await run();if(!source){if(LOCAL||TV||WEB&&SP.get("tok"))useApp();else return}if(SIX.includes(v)){if(info&&song)moodPick=v;else lockV=v}sync()} // stay in the same mood when the sound changes
 $("s-mood").onclick=()=>{const v=SIX[(SIX.indexOf(vibe)+1)%3];if(info&&song)moodPick=v;else lockV=v;sync()};
-function useApp(){source="app";setMode(3);document.body.classList.add("on");$("start").hidden=true;$("bar").hidden=false;$("msg").textContent="";poke();keepAwake()}
+function useApp(){source="app";iv.hidden=!WEB||STICK||!SP.get("id")||!!SP.get("guest");setMode(3);document.body.classList.add("on");$("start").hidden=true;$("bar").hidden=false;$("msg").textContent="";poke();keepAwake()}
 $("nosound").onclick=()=>{stop();useApp()};
 for(const k of["app","tab","mic","demo"])$(k).onclick=()=>begin(k);
 
@@ -2357,7 +2357,7 @@ const ab=add("Auto-change",()=>{auto=!auto;lastAuto=performance.now();sync()});
 const fb=add("Full screen",full);fb.hidden=PHONE&&!document.documentElement.requestFullscreen;const sb=add("Sound",()=>stop());sb.title="Choose what the visuals listen to";
 const pk=document.createElement("select");for(const [v,l] of[["off","Off"],["on","On"],["greet","Change the greeting"],["photos","Add family photos"]]){const o=opt(pk,v,l);if(v==="photos"&&!LOCAL)o.hidden=true}
 pk.onchange=()=>partyChoice(pk.value);const pm=menu(pk,"Party");
-const tb=add("TV / Phone",()=>{tvAsk("/tv");$("tvbox").showModal()});tb.hidden=!LOCAL;tb.title="Show it on your TV or phone";const so=add("Sign out",()=>spOut("Signed out of Spotify on this device."));so.hidden=!WEB;if(WEB)add("Open Spotify",()=>{location.href="spotify:"});
+const tb=add("TV / Phone",()=>{tvAsk("/tv");$("tvbox").showModal()});tb.hidden=!LOCAL;tb.title="Show it on your TV or phone";const iv=add("Invite",invite);iv.hidden=true;iv.title="Send someone a link that only needs their own Spotify sign-in";const so=add("Sign out",()=>spOut("Signed out of Spotify on this device."));so.hidden=!WEB;if(WEB)add("Open Spotify",()=>{location.href="spotify:"});
 const lk=document.createElement("select");lk.setAttribute("aria-label","Look");for(const i of[3,0,1,2])opt(lk,i,MODES[i]);
 lk.onchange=()=>{lastAuto=performance.now();setMode(+lk.value);lk.blur()};const lm=menu(lk,"Look");
 function sync(){document.body.classList.toggle("flat",mode!==3);lk.value=mode;cb.textContent="Color: "+names[color];ab.setAttribute("aria-pressed",auto);const v=mode===3;cb.hidden=ab.hidden=v;vb.hidden=kb.hidden=!v;of.hidden=of.disabled=!mine;vb.value=mine||lockV||pool;oa.textContent="Auto: all vibes"+(!lockV&&pool==="all"?" ("+vibe+")":"");oh.textContent="Auto: hip-hop"+(!lockV&&pool==="hip"?" ("+vibe+")":"");os.textContent="Auto: soul and R&B"+(!lockV&&pool==="soul"?" ("+vibe+")":"");pk.value=party?"on":"off";const six=SIX.includes(vibe)&&mode===3&&!!source&&!TV;$("six").hidden=!six;if(six){$("s-mood").textContent=vibe;$("six").style.setProperty("--ac",rgb(MOOD[vibe].a));$("s-mic").setAttribute("aria-pressed",source==="mic");$("s-beat").setAttribute("aria-pressed",source==="beat");$("s-up").setAttribute("aria-pressed",source==="file")};vm();lm();pm()}
@@ -2455,6 +2455,9 @@ async function findGenre(name,artist,key){
 let song=null,lost=0,artTry=0;
 /* WEB: the page on its own https address, with no Mac behind it. It signs in to Spotify itself (PKCE, so there is no secret) and answers the same questions the Mac helper would */
 const SP={get:k=>{try{return JSON.parse(localStorage.getItem("sp."+k))}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem("sp."+k):localStorage.setItem("sp."+k,JSON.stringify(v))}catch{}}},HOME_URL=location.origin+location.pathname;
+// an invite link carries the host's Client ID after the #, so a guest only presses Connect. The ID is not a password: Spotify still only lets in people the host has approved
+const SHARED_ID="",inviteOf=()=>{const m=location.hash.match(/^#invite=([0-9a-f]{32})$/i);return m?m[1].toLowerCase():""},guestId=()=>{const own=SP.get("id"),v=inviteOf()||SP.get("guest")||SHARED_ID;return v&&!(own&&own!==v&&SP.get("tok"))?v:""};let ownSetup=false;
+async function invite(){const id=SP.get("id");if(!id)return;const url=HOME_URL+"#invite="+id;try{if(navigator.share&&PHONE){await navigator.share({title:"Vinyl visualizer",text:"Open this and press Connect Spotify.",url});note("Now add their Spotify email under User Management in your Spotify dashboard, or they can’t get in.",9000);return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(url);note("Invite link copied. Add their Spotify email under User Management in your Spotify dashboard, or they can’t get in.",9000)}catch{prompt("Copy this invite link:",url)}}
 let spNap=0,spLast=null,spFresh=null;const reply=(d,ok=true)=>({ok,json:async()=>d,blob:async()=>d});
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),dice=n=>b64(crypto.getRandomValues(new Uint8Array(n)));
 async function spLogin(id){
@@ -2471,12 +2474,13 @@ async function spCall(path,method="GET",again=true){
   const r=await fetch("https://api.spotify.com/v1/me/player/"+path,{method,headers:{Authorization:"Bearer "+await spKey()}});
   if(r.status===401&&again){const t=SP.get("tok");if(t)SP.set("tok",{...t,till:0});return spCall(path,method,false)}
   if(r.status===429)spNap=Date.now()+Math.min(120,+r.headers.get("Retry-After")||10)*1000;
-  if(r.status===403&&method==="GET")note("Spotify refused. The account needs Premium, and has to be the app’s owner or on its User Management list.",9000);
+  if(r.status===403&&method==="GET")note(guestId()&&SP.get("guest")?"Spotify hasn’t let you in yet. Ask whoever sent this link to approve the email on your Spotify account.":"Spotify refused. The account needs Premium, and has to be the app’s owner or on its User Management list.",9000);
   return r;
 }
 function spOut(msg){SP.set("tok",null);spLast=null;stop(msg||"");webCard()}
 function webCard(){ // the sign-in panel
   $("card").querySelector("p").after($("web"));  $("web").hidden=false;for(const k of["app","tab","nosound"])$(k).hidden=true;$("card").querySelector("p").textContent="Connect Spotify once and this works on its own, with no Mac.";$("webhome").textContent=HOME_URL;$("webid").value=SP.get("id")||"";$("websteps").open=!SP.get("id");
+  const easy=!!guestId()&&!ownSetup;for(const q of[$("websteps"),$("webid"),document.querySelector("label[for=webid]")])q.hidden=easy;$("webown").hidden=!easy;if(easy)$("card").querySelector("p").textContent="You’re invited. Connect your own Spotify and put a record on.";
 }
 async function webAsk(path,opt){
   const [p,q]=path.split("?"),val=q?decodeURIComponent(q.replace(/^[a-z]=/,"")):"";
@@ -2494,10 +2498,11 @@ async function webAsk(path,opt){
 }
 const ask=(path,opt)=>WEB?webAsk(path,opt):fetch(BASE+path,opt);
 async function webStart(){
-  $("webgo").onclick=()=>{const id=$("webid").value.trim();/^[0-9a-f]{32}$/i.test(id)?spLogin(id):$("msg").textContent="That doesn’t look like a Client ID. It’s 32 letters and numbers."};
+  if(inviteOf()&&guestId()&&SP.get("id")!==inviteOf())SP.set("guest",inviteOf());$("webown").onclick=()=>{ownSetup=true;webCard()};
+  $("webgo").onclick=()=>{const id=guestId()&&!ownSetup?guestId():$("webid").value.trim();if(ownSetup)SP.set("guest",null);/^[0-9a-f]{32}$/i.test(id)?spLogin(id):$("msg").textContent="That doesn’t look like a Client ID. It’s 32 letters and numbers."};
   $("webcopy").onclick=async()=>{try{await navigator.clipboard.writeText(HOME_URL);$("webcopy").textContent="Copied"}catch{}};
   const u=new URLSearchParams(location.search),k=SP.get("pkce");
-  if(u.has("code")||u.has("error")){history.replaceState(null,"",HOME_URL);SP.set("pkce",null);
+  if(u.has("code")||u.has("error")){history.replaceState(null,"",HOME_URL+(SP.get("guest")?"#invite="+SP.get("guest"):""));SP.set("pkce",null);
     if(u.has("error")||!k||u.get("state")!==k.state){webCard();$("msg").textContent=u.has("error")?"Spotify sign-in was cancelled.":"That sign-in didn’t match. Try Connect again.";return}
     try{await spToken({grant_type:"authorization_code",code:u.get("code"),redirect_uri:HOME_URL,code_verifier:k.v})}catch{webCard();$("msg").textContent="Spotify didn’t accept the sign-in. Check the Client ID and the redirect address, then try again.";return}}
   if(!SP.get("tok"))return webCard();
