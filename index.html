@@ -18,6 +18,7 @@
 html,body{height:100%;overflow:hidden;background:#07090f;color:#f2efe8;font:16px/1.5 "Avenir Next",Avenir,"Helvetica Neue",sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 [hidden]{display:none!important}
+body.car #deck{transition:opacity .5s}body.car.lookup #deck{opacity:0}
 button{font:inherit;color:inherit;cursor:pointer;border:1px solid #ffffff2e;background:#10141fdd;border-radius:10px;padding:10px 16px}
 button:hover{border-color:#ffffff80}
 button:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -1542,7 +1543,7 @@ function sitter(c,x,y,d,hair,reach,has,p,t,k,up=0,tn=0,who=0,off=0){ // seen fro
   const lit=()=>{if(has){const e=[B[0]+dr[0]*u*66,B[1]+dr[1]*u*66],pull=up*(1-reach);blunt(c,B,e,u*2.3);
     glow(c,e[0],e[1],u*(64+pull*70),[255,124,44],.45+pull*.25);c.fillStyle=rgb([255,160+pull*60,70]);c.beginPath();c.arc(e[0],e[1],u*(7.5+pull*3),0,7);c.fill();ashA=Math.atan2(dr[1],dr[0]);ashOff=!ca||ca.p<0;ashQ=ca?ca.q:-8;ashStop=cup[1]-u*29;ashOn(c,e[0],e[1],u*2,1,t,()=>[cup[0]-d*u*8,cup[1]-u*60]);ashQ=null;ashStop=1e9;
     for(let z=0;z<2;z++){c.beginPath();const pt=[];for(let i=0;i<=26;i++)pt.push([e[0]+Math.sin(i*.34-t*1.5+z*1.5)*u*(1+i*1.4),e[1]-i*u*17,u*(2.4+i*.62)]);pt.forEach((v,i)=>i?c.lineTo(v[0]-v[2],v[1]):c.moveTo(v[0]-v[2],v[1]));for(let i=26;i>=0;i--)c.lineTo(pt[i][0]+pt[i][2],pt[i][1]);const gq=c.createLinearGradient(0,e[1],0,e[1]-u*440);gq.addColorStop(0,`rgba(240,240,244,${z?.36:.55})`);gq.addColorStop(1,"rgba(240,240,244,0)");c.fillStyle=gq;c.fill()}}};if(!front)lit();
-  const hand=()=>{if(live>.02){if(ex&&ex.prop==="taco")tacoIn(c,h[0]+d*u*6,h[1]-u*17,u*1.12*ex.k,d*-.25-ex.b*d*.5);if(ex&&ex.prop==="water")waterIn(c,h[0],h[1],u*ex.k,d,ex.tip);if(ex&&ex.prop==="shades")shadesIn(c,h[0]+d*u*4,h[1]-u*18,u*1.05,-d*.2);if(dT){c.save();c.translate(h[0]-d*u*16,h[1]+u*12);c.rotate(d*.12);c.fillStyle="#f4f7fb";c.strokeStyle="#7a8698";c.lineWidth=1.4;c.beginPath();c.roundRect(-u*10,-u*30,u*20,u*34,u*5);c.fill();c.stroke();c.fillStyle="#3f8fe0";c.fillRect(-u*10,-u*20,u*20,u*11);c.fillStyle="#dfe8f2";c.beginPath();c.moveTo(-u*6,u*4);c.lineTo(u*6,u*4);c.lineTo(u*2,u*18);c.lineTo(-u*2,u*18);c.fill();c.restore();for(const a of[2.05,2.5,3.6,4.05]){const f=(dT-a)/.32;if(f>0&&f<1){c.fillStyle="#bfe4ff";c.strokeStyle="#fff";c.lineWidth=1;const Y=h[1]+u*32+(eyeP[1]-h[1]-u*32)*f*f;c.beginPath();c.ellipse(eyeP[0]+d*u*3*(1-f),Y,u*4.2,u*6.2,0,0,7);c.fill();c.stroke()}}}c.fillStyle=skin;c.beginPath();c.ellipse(h[0],h[1],u*21,u*18,0,0,7);c.fill();line(1.4);pinch(c,h[0]+d*u*(8+6*Math.sin(th)),h[1]-u*9,u*2.2,rgb(hair==="twists"?[206,152,112]:[92,58,40]))}};if(!(ex&&ex.front))hand();
+  const hand=()=>{if(live>.02){if(ex&&ex.prop==="taco")tacoIn(c,h[0]+d*u*6,h[1]-u*17,u*1.12*ex.k,d*-.25-ex.b*d*.5);if(ex&&ex.prop==="drops")dropBottle(c,h[0]+d*u*4,h[1]-u*22,u*1.15,0);if(ex&&ex.prop==="water")waterIn(c,h[0],h[1],u*ex.k,d,ex.tip);if(ex&&ex.prop==="shades")shadesIn(c,h[0]+d*u*4,h[1]-u*18,u*1.05,-d*.2);if(dT){c.save();c.translate(h[0]-d*u*16,h[1]+u*12);c.rotate(d*.12);c.fillStyle="#f4f7fb";c.strokeStyle="#7a8698";c.lineWidth=1.4;c.beginPath();c.roundRect(-u*10,-u*30,u*20,u*34,u*5);c.fill();c.stroke();c.fillStyle="#3f8fe0";c.fillRect(-u*10,-u*20,u*20,u*11);c.fillStyle="#dfe8f2";c.beginPath();c.moveTo(-u*6,u*4);c.lineTo(u*6,u*4);c.lineTo(u*2,u*18);c.lineTo(-u*2,u*18);c.fill();c.restore();for(const a of[2.05,2.5,3.6,4.05]){const f=(dT-a)/.32;if(f>0&&f<1){c.fillStyle="#bfe4ff";c.strokeStyle="#fff";c.lineWidth=1;const Y=h[1]+u*32+(eyeP[1]-h[1]-u*32)*f*f;c.beginPath();c.ellipse(eyeP[0]+d*u*3*(1-f),Y,u*4.2,u*6.2,0,0,7);c.fill();c.stroke()}}}c.fillStyle=skin;c.beginPath();c.ellipse(h[0],h[1],u*21,u*18,0,0,7);c.fill();line(1.4);pinch(c,h[0]+d*u*(8+6*Math.sin(th)),h[1]-u*9,u*2.2,rgb(hair==="twists"?[206,152,112]:[92,58,40]))}};if(!(ex&&ex.front))hand();
   c.save();c.translate(d*u*26*tn,nd*u*9-Math.sin(Math.min(1,tn)*3.14)*u*3);c.fillStyle=skin;c.beginPath();c.roundRect(x-u*38,y+u*40,u*76,u*122,u*18);c.fill();
   for(const e of[-1,1]){c.beginPath();c.ellipse(x+e*u*78,y+u*14,u*13,u*23,e*.12,0,7);c.fill();line(1.4)}
   if(hair==="afro"){c.fillStyle="#0b0708";c.beginPath();const ax=x-d*u*8*tn;for(let i=0;i<=90;i++){const a=i/90*6.283,q=u*(143+(i%2)*5+Math.sin(i*1.9)*2);c.lineTo(ax+Math.cos(a)*q*1.02,y-u*34+Math.sin(a)*q*.95)}c.fill();line();c.strokeStyle="rgba(255,190,122,.2)";c.lineWidth=1.3;c.beginPath();for(let i=0;i<142;i++){const a=i*2.4,q=u*11.2*Math.sqrt(i),X=ax+Math.cos(a)*q,Y=y-u*34+Math.sin(a)*q*.93;c.moveTo(X+u*4.6,Y);c.arc(X,Y,u*4.6,0,4.4)}c.stroke()}
@@ -1678,20 +1679,21 @@ const bump=(q,a,b,c,d)=>ez((q-a)/(b-a))*(1-ez((q-c)/(d-c)));
 /* once a song, each of them checks on whoever is riding in the back. Songs in a row in the car tell a little story:
    2 the DJ puts his shades on, 3 coughing, water and a giggle, and Tyler's eye drops, 4 they go and get food, 5 and 6 sunk in their seats, everything a blur */
 const peek={key:"",who:0,t:0,plan:[],gap:0};let carRun=0,djCool=false,fed=false,wash=0;const eatK=[0,0];
-const LOOKFOR=[0,4.9,4.9,4.6,3.1,7.1,15,10.8,10.8]; // 7 Tyler coughs and drinks some water, 8 the DJ does; the other one turns round and giggles, twice; 1 Tyler looks, 2 DJ looks, 3 both laugh, 4 DJ's shades, 5 eye drops, 6 food run
-const PLAN={1:[[.27,2],[.6,1]],2:[[.05,4],[.17,2],[.36,1]],3:[[.1,7],[.14,5],[.36,2],[.42,8]],4:[[0,6],[.3,2],[.48,1]],5:[[.34,1],[.66,2]],6:[[.3,2],[.62,1]]};
+const LOOKFOR=[0,4.9,4.9,4.6,3.1,7.1,15,10.8,10.8,11.8]; // 9 Tyler hands the eye drops to whoever is in the back, and gets them back
+// // 7 Tyler coughs and drinks some water, 8 the DJ does; the other one turns round and giggles, twice; 1 Tyler looks, 2 DJ looks, 3 both laugh, 4 DJ's shades, 5 eye drops, 6 food run
+const PLAN={1:[[.27,2],[.6,1]],2:[[.05,4],[.17,2],[.36,1]],3:[[.08,7],[.12,5],[.12,9],[.4,2],[.46,8]],4:[[0,6],[.3,2],[.48,1]],5:[[.34,1],[.66,2]],6:[[.3,2],[.62,1]]};
 const stage=()=>carRun<=6?Math.max(1,carRun):2+(carRun-2)%5;let slo=0; // slo: how far gone they are, 0 to 1
 function peekStep(dt,still){
   const key=fogKey+"#"+carRun;if(peek.key!==key){peek.key=key;peek.who=0;peek.gap=0;peek.plan=PLAN[stage()].slice();fed=false;wash=0;djCool=stage()>2}peek.gap-=dt;
   const w=peek.who,q=carQ(carT),eat=fed&&!w&&dj.at==="rest";for(const i of[0,1]){const on=eat&&(i?q>7.4&&q<11.6:q<4.7||q>14.3);eatK[i]+=((on?1:0)-eatK[i])*Math.min(1,dt*2.6)}
-  if(w){peek.t+=dt;if(w===4&&peek.t>1.75)djCool=true;if(w===5&&peek.t>2.4)wash=Math.min(1,wash+dt/2.2);if(w===6&&peek.t>13)fed=true;if(peek.t>LOOKFOR[w]){peek.who=0;peek.gap=w===4?5:11}return}
+  if(w){peek.t+=dt;if(w===4&&peek.t>1.75)djCool=true;if(w===5&&peek.t>2.4)wash=Math.min(1,wash+dt/2.2);if(w===6&&peek.t>13)fed=true;if(peek.t>LOOKFOR[w]){peek.who=0;peek.gap=w===4?5:w===5?.4:11}return}
   if(vibe!=="Hot Box"||carK<1||dj.at!=="rest"||vent.want||!still||peek.gap>0||!peek.plan.length)return;const f=songShare(),Q=carQ(carT),free=w=>w===7?Q<4.7||Q>14.3:w===8?Q>7.4&&Q<11.6:true,z=peek.plan.findIndex(([a,w])=>f>=a&&free(w)); // nobody coughs with it still in his mouth: that waits until the other one is holding
   if(z<0)return;const [at,who]=peek.plan[z];
   peek.plan.splice(z,1);if(who===6?f>.4:who>6?f>.93:f>at+.3||f>.95){if(who===4)djCool=true;if(who===6)fed=true;return}peek.who=who;peek.t=0;
 }
 const COUGHS=[.95,1.25,1.55,2.35,2.62,2.9],coughAt=T=>COUGHS.reduce((m,a)=>Math.max(m,bump(T,a,a+.07,a+.09,a+.26)),0),coughing=i=>peek.who===i+6?coughAt(peek.t):0;
-const peekOf=i=>{const w=peek.who,T=peek.t;if(w>6)return w===i+6?ez(T/.9)*(1-ez((T-9.3)/1)):ez((T-3)/.95)*(1-ez((T-9.6)/1));return w===i||w===3||w===5&&i===1?ez(peek.t/.95)*(1-ez((peek.t-LOOKFOR[w]+1)/1)):0};
-const shadesDown=i=>{const w=peek.who,L=LOOKFOR[w];if(w>6)return w===i+6?0:bump(peek.t,4,4.5,8.8,9.3);return w===i||w===3?bump(peek.t,1.1,1.6,L-1.75,L-1.3):0};
+const peekOf=i=>{const w=peek.who,T=peek.t;if(w===9)return i===1?ez(T/.95)*(1-ez((T-10.7)/1)):0;if(w>6)return w===i+6?ez(T/.9)*(1-ez((T-9.3)/1)):ez((T-3)/.95)*(1-ez((T-9.6)/1));return w===i||w===3||w===5&&i===1?ez(peek.t/.95)*(1-ez((peek.t-LOOKFOR[w]+1)/1)):0};
+const shadesDown=i=>{const w=peek.who,L=LOOKFOR[w];if(w===9)return i===1?bump(peek.t,1,1.5,10.1,10.6):0;if(w>6)return w===i+6?0:bump(peek.t,4,4.5,8.8,9.3);return w===i||w===3?bump(peek.t,1.1,1.6,L-1.75,L-1.3):0};
 const laughing=i=>peek.who>6?peek.who!==7||i===1?0:.78*bump(peek.t,5,5.3,7,7.6):peek.who===3?bump(peek.t,.8,1.1,3.3,3.8):0;
 const dropsT=()=>peek.who===5?peek.t:-1;
 const away=i=>peek.who===6?ez((peek.t-i*.3)/1.5)*(1-ez((peek.t-12.2-(1-i)*.35)/1.5)):0; // 0 in the seat, 1 out of the car
@@ -1715,6 +1717,7 @@ function carHands(i,x,y,d,t){ // what the free hand is up to
   const u=H*.001,w=peek.who,T=peek.t;
   if(w===4&&i===2){const a=ez((T-.85)/.85);return{k:bump(T,0,.75,1.95,2.8),to:[x+d*u*(176-66*a),y+u*(92-86*a)],prop:T<1.75?"shades":""}}
   if(w===5&&i===1)return{k:bump(T,1.05,1.65,4.7,5.3),drops:T,front:true};
+  if(w===9&&i===1){const out=T<6?bump(T,.95,1.9,2.55,3.3):bump(T,7.9,8.9,9.6,10.4);return{k:out,to:meetAt(),prop:T<2.32||T>9.32?"drops":"",front:true}}
   if(w===i+6){const wet=T>3.9,dr=bump(T,4.9,5.4,7.3,7.8),m=[x+d*u*38,y+u*56]; // fist to his mouth, then the bottle
     return{k:wet?bump(T,4.1,5,7.7,8.6):bump(T,.2,.75,3.1,3.8),to:wet?[m[0]+d*u*(74-16*dr),m[1]+u*(58-73*dr)]:[m[0]+d*u*6,m[1]+u*10],prop:wet?"water":"",tip:dr,front:true}}
   const e=eatK[i-1];if(e>.02){const q=(t+i*2.3)%4.8,b=bump(q,0,.55,1.2,1.8);return{k:e,to:[x+d*u*(i===1?194-46*b:172-56*b),y+u*(104-50*b)],prop:"taco",b}}
@@ -1735,6 +1738,47 @@ function faceTurn(c,x,y,u,d,th,hair,skin,rim,p,t,warm,who){ // his face coming r
     seg([[-.12,v-5],[0,v-7],[.12,v-5]],"#0b0b10",5);for(const e of[-1,1]){const a0=e*.75,a1=e*1.25;seg([[a0,v-6],[a1,v-9-dn*8]],"#0b0b10",5)}
     for(const e of[-1,1]){const l=Lz(e);if(l.f<.06)continue;const [X,Y]=l.m,h=u*16;c.beginPath();c.moveTo(X-l.w,Y-h*.72);c.quadraticCurveTo(X,Y-h*.95,X+l.w,Y-h*.72);c.quadraticCurveTo(X+l.w*1.08,Y+h*.5,X+l.w*.45,Y+h);c.quadraticCurveTo(X,Y+h*1.12,X-l.w*.45,Y+h);c.quadraticCurveTo(X-l.w*1.08,Y+h*.5,X-l.w,Y-h*.72);c.closePath();const g2=c.createLinearGradient(X,Y-h,X,Y+h);g2.addColorStop(0,"#07070b");g2.addColorStop(1,"#2c2440");c.fillStyle=g2;c.fill();c.strokeStyle="#d9a441";c.lineWidth=u*2.6;c.stroke();c.save();c.clip();c.strokeStyle="rgba(255,255,255,.4)";c.lineWidth=u*4;c.beginPath();c.moveTo(X-l.w*.7,Y+h*.5);c.lineTo(X-l.w*.05,Y-h);c.stroke();c.restore()}}
   return at(.1,54);
+}
+/* the ride is seen through somebody's eyes, in the back seat: the lids sink a little more every song, blinks get slower and heavier, and in the third song the eye drops come back to them */
+const LIDS={1:[0,.08],2:[.08,.16],3:[.16,.25],4:[.15,.23],5:[.25,.33],6:[.33,.41]},lid={c:0,fresh:"",next:6,b:-1,len:.3,nod:22,n:-1};
+const passT=()=>peek.who===9&&vibe==="Hot Box"?peek.t:-1,meetAt=()=>[W/2-H*(UP?.08:.13),H*.585],DROPS=[5,6.5]; // when each one lands
+function dropBottle(c,x,y,s,r){ // drawn with the nozzle up
+  c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);c.lineJoin="round";c.fillStyle="#f4f7fb";c.strokeStyle="#7a8698";c.lineWidth=1.6;c.beginPath();c.roundRect(-11,-17,22,36,5);c.fill();c.stroke();c.fillStyle="#3f8fe0";c.fillRect(-11,-5,22,14);c.fillStyle="#fff";c.fillRect(-7,-1,14,2);c.fillRect(-7,3,9,2);c.fillStyle="#dfe8f2";c.beginPath();c.moveTo(-6.5,-17);c.lineTo(6.5,-17);c.lineTo(2.2,-32);c.lineTo(-2.2,-32);c.closePath();c.fill();c.stroke();c.fillStyle="rgba(255,255,255,.7)";c.fillRect(-8,-13,2.4,28);c.restore()}
+function eyeWorld(dt){
+  const C=ez(carK);if(C<.02){lid.c=0;lid.b=lid.n=-1;return}const st=stage(),f=Math.max(0,Math.min(1,songShare())),T=passT(),u=H*.001,run=peek.key;
+  if(T>=0)handover(T,u);
+  if(T>7)lid.fresh=run;const [a,b]=LIDS[st]||LIDS[6],want=T>5&&T<9.5||T>=9.5?.0:lid.fresh===run&&st===3?.02+.13*Math.max(0,(f-.3)/.7):a+(b-a)*f;lid.c+=(want-lid.c)*Math.min(1,dt*(want<lid.c?1.6:.5));
+  // blinks: a quick one at first, half a second and more by the end. Now and then the eyes sink, catch themselves and come back up
+  let blink=0,sag=0;if(!calm&&T<0){const heavy=Math.min(1,lid.c/.4);if(lid.b<0&&(lid.next-=dt)<0){lid.b=0;lid.len=.26+heavy*.95}if(lid.b>=0){lid.b+=dt;const q=lid.b/lid.len;blink=bump(q,0,.38,.5,1);if(q>1){lid.b=-1;lid.next=5.5+Math.random()*4-heavy*1.4}}
+    if(st>=2&&lid.n<0&&(lid.nod-=dt)<0)lid.n=0;if(lid.n>=0){lid.n+=dt;sag=(.1+.24*heavy)*ez(lid.n/3)*(1-ez((lid.n-3.7)/.45));if(lid.n>4.2){lid.n=-1;lid.nod=17+Math.random()*9}}}
+  if(T>=0)blink=Math.max(...DROPS.map(d=>.96*bump(T,d,d+.1,d+.2,d+.75)),.9*bump(T,7.7,7.82,7.88,8.1),.9*bump(T,8.25,8.36,8.42,8.62));
+  const soft=Math.min(.75,sag*1.5+Math.max(0,lid.c-.2)*.6*(st<5?1:.4));if(soft>.05)blurView(soft*.55);
+  lids(Math.min(1,(lid.c+sag)*(1-blink)+blink)*C);
+  document.body.classList.toggle("lookup",T>2.7&&T<7.9);
+}
+const eyeSmall=document.createElement("canvas"),eyeG=eyeSmall.getContext("2d"),eyeMid=document.createElement("canvas"),eyeM=eyeMid.getContext("2d");
+function blurView(a){const fit=(q,k)=>{const w=Math.max(40,Math.round(W/k)),h=Math.max(24,Math.round(H/k));if(q.width!==w||q.height!==h){q.width=w;q.height=h}return[w,h]},[mw,mh]=fit(eyeMid,4),[w,h]=fit(eyeSmall,11);for(const q of[eyeM,eyeG,g]){q.imageSmoothingEnabled=true;q.imageSmoothingQuality="high"}
+  eyeM.globalAlpha=1;eyeM.drawImage(cv,0,0,mw,mh);eyeG.globalAlpha=1;eyeG.drawImage(eyeMid,0,0,w,h);for(let i=1;i<3;i++){eyeG.globalAlpha=1/(i+1);eyeG.drawImage(eyeMid,i===1?.7:-.7,i===1?.5:-.5,w,h)}
+  g.save();const o=W/w*.55,A=Math.min(1,a);[[0,0],[-o,o*.6],[o,-o*.6],[o*.6,o]].forEach(([x,y],i)=>{g.globalAlpha=i?A/(i+1):A;g.drawImage(eyeSmall,x-o,y-o,W+o*2,H+o*2)});g.restore()}
+function lids(k){ // 0 wide open, 1 shut. Curved like the inside of an eyelid, with a soft edge; the bottom one barely moves, so the radio stays readable
+  if(k<.004)return;const yt=H*(-.33+1.24*k),at=H*.3,yb=H*(UP?1.15-.36*k:1.22-.66*k),ab=H*(UP?.035:.2),N=STICK?7:14;g.save();
+  for(let i=0;i<N;i++){const o=(1-i/(N-1))*H*.1,al=i===N-1?1:1.5/N+i*.12/N;for(const top of[1,0]){const y=top?yt+o:yb-o*.7,A2=top?at:-ab;g.fillStyle=i===N-1?"#0c0405":`rgba(20,6,7,${al})`;g.beginPath();g.moveTo(-9,top?-9:H+9);g.lineTo(-9,y+A2*1.05);g.quadraticCurveTo(W/2,y-A2,W+9,y+A2*1.05);g.lineTo(W+9,top?-9:H+9);g.closePath();g.fill()}}
+  g.restore()}
+function handover(T,u){ // the bottle comes back, you look up, one drop in each eye, and it goes back up front
+  const up=bump(T,2.6,3.8,6.95,8),tilt=calm?0:up;if(tilt>.004){const z=1+.42*tilt;g.save();g.drawImage(cv,-W*(z-1)/2,0,W*z,H*z);g.restore()}
+  const M=meetAt(),in1=ez((T-1.45)/.85)*(1-ez((T-9.45)/.85));
+  if(in1>.01){const top=[W/2+H*.004,H*.17],hold=T>2.32&&T<9.32,s=u*(1.15+2.35*up),B=[M[0]+(top[0]-M[0])*up,M[1]+(top[1]-M[1])*up+Math.sin(T*2.1)*u*3*up],r=Math.PI*ez(up*1.15),off=[W*.6,H*1.24],P=[off[0]+(B[0]-off[0])*in1,off[1]+(B[1]-off[1])*in1],base=[W*(.6+.36*up),H*(1.2+.08*up)],w=u*(58+62*up),sk="#8a5a3c",hx=P[0]+s*13,hy=P[1]+s*4;
+    const el=[(base[0]+hx)/2+u*(30+150*up),(base[1]+hy)/2+u*40];g.save();g.lineCap="round";g.lineJoin="round";
+    for(const [k,ww] of[["rgba(255,190,122,.5)",w+u*4],["#23242f",w]]){g.strokeStyle=k;g.lineWidth=ww;g.beginPath();g.moveTo(...base);g.quadraticCurveTo(el[0],el[1],hx+s*20,hy+s*16);g.stroke()}
+    g.strokeStyle=sk;g.lineWidth=w*.62;g.beginPath();g.moveTo(hx+s*20,hy+s*15);g.lineTo(hx+s*7,hy+s*4);g.stroke();g.fillStyle=sk;g.strokeStyle="rgba(255,206,160,.55)";g.lineWidth=u*1.6;g.beginPath();g.ellipse(hx+s*5,hy+s*2,s*17,s*20,-.35,0,7);g.fill();g.stroke();
+    if(hold)dropBottle(g,P[0],P[1],s,r);
+    for(let i=0;i<3;i++){const y=P[1]+s*(-9+i*9.4),x=P[0]+s*17,L=s*(26-Math.abs(i-1)*2);for(const [k,ww] of[["rgba(60,30,18,.75)",s*9.4],[sk,s*8]]){g.strokeStyle=k;g.lineWidth=ww;g.beginPath();g.moveTo(x,y);g.lineTo(x-L,y+s*1.4);g.stroke()}g.strokeStyle="rgba(240,206,180,.8)";g.lineWidth=s*3.6;g.beginPath();g.moveTo(x-L+s*.5,y+s*1.3);g.lineTo(x-L-s*1.1,y+s*1.4);g.stroke()}
+    g.restore();
+    // each drop swells on the tip, lets go, and gets very big very fast
+    for(const [i,d] of DROPS.entries()){const q=T-d+.95;if(q<0||q>.95)continue;const tip=[P[0],P[1]+s*33],fall=Math.max(0,(q-.55)/.4),k=fall*fall,x=tip[0]+(W*(i?.54:.46)-tip[0])*k,y=tip[1]+(H*.52-tip[1])*k,R=H*(.008+.006*Math.min(1,q/.55)+.3*k*k);g.save();const z=g.createRadialGradient(x-R*.3,y-R*.35,R*.05,x,y,R);z.addColorStop(0,"rgba(255,255,255,.95)");z.addColorStop(.35,"rgba(196,230,255,.62)");z.addColorStop(.85,"rgba(120,184,240,.6)");z.addColorStop(1,"rgba(235,248,255,.9)");g.fillStyle=z;g.beginPath();if(fall<=0){g.moveTo(x,y-R*1.7);g.quadraticCurveTo(x+R*1.2,y+R*.1,x,y+R);g.quadraticCurveTo(x-R*1.2,y+R*.1,x,y-R*1.7)}else g.arc(x,y,R,0,7);g.fill();g.restore()}
+  }
+  // water in the eyes: everything swims, then it clears
+  const wet=Math.max(...DROPS.map((d,i)=>bump(T,d-.03,d+.03,d+.5,d+(i?2.1:1.3))));if(wet>.01){blurView(wet*.95);g.save();g.fillStyle=`rgba(190,226,255,${.2*wet})`;g.fillRect(0,0,W,H);for(let i=0;i<7;i++){const x=W*(.12+.76*rnd[i+5])+Math.sin(T*2+i)*H*.02,y=H*(.15+.7*rnd[i+25]),R=H*(.05+.1*rnd[i+45])*(.8+.3*wet);const z=g.createRadialGradient(x,y,R*.5,x,y,R);z.addColorStop(0,"rgba(255,255,255,0)");z.addColorStop(.82,`rgba(232,246,255,${.26*wet})`);z.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=z;g.beginPath();g.arc(x,y,R,0,7);g.fill()}g.restore()}
 }
 function carStep(dt){
   carK=Math.max(0,Math.min(1,carK+(vibe==="Hot Box"&&W>H*1.05?dt:-dt)/1.3));const q=carQ(carT),busy=dj.at!=="rest"&&vibe==="Hot Box",still=carAsh().p<0&&(q<.9||q>3.1&&q<3.85||q>8.45&&q<8.9||q>10.45&&q<10.85);
@@ -2076,7 +2120,7 @@ function vinyl(dt){
     if(dj.at==="rest"||dj.at==="go"&&dj.cov>1.9||dj.fresh&&dj.cov>.85){const v=dj.at==="rest"?0:1-ez((dj.cov-.85)/1.05);sleeve(art,x-v*(x+S*1.1),y,S)}else sleeve(dj.ready||dj.at!=="on"&&dj.at!=="go"?artOld:art,x-(dj.fresh?ez(dj.cov/.85):0)*(x+S*1.1),y,S);
   }
   tonearm(cx,cy,R,on,dt);if(C>.97)g.restore();
-  if(C<1){g.save();g.translate(W*.7*C,0);djDraw(cx,cy,R,dx,S,A,K,x,y);g.restore()}homeGhosts();if(vibe==="Hot Box"){djIn=0;tapArm()}if(party)partyPhotos(on,dt);if(info&&C<.5&&!UP){g.globalAlpha=1-2*C;songPanel((W-S0*1.74)/2,H*.752,S0*1.74,H*.112);g.globalAlpha=1}if(party)partyBanner();
+  if(C<1){g.save();g.translate(W*.7*C,0);djDraw(cx,cy,R,dx,S,A,K,x,y);g.restore()}homeGhosts();if(vibe==="Hot Box"){djIn=0;tapArm()}eyeWorld(dt);if(party)partyPhotos(on,dt);if(info&&C<.5&&!UP){g.globalAlpha=1-2*C;songPanel((W-S0*1.74)/2,H*.752,S0*1.74,H*.112);g.globalAlpha=1}if(party)partyBanner();
 }
 let swap=1,info=null,arm=0,armR=.95,discOld=null;const artOld=document.createElement("canvas");artOld.width=artOld.height=640;
 /* the DJ: waits in the scene, walks up as a song ends, swaps the record, goes back */
