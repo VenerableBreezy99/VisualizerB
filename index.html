@@ -925,6 +925,7 @@ function acting(c,fx,fy,h,d,style,act,p,t,n=0,walk=0){ // one person doing one t
   else if(act==="paint"){a=L(66+Math.sin(t*1.1)*9,-216+Math.sin(t*1.7)*26);b=L(28,-150);post=()=>{at(b,()=>{c.fillStyle="#c79a68";c.beginPath();c.ellipse(8,-4,21,13,-.2,0,7);c.fill();["#c8321f","#ffd23c","#1f7a6a","#f6eedd"].forEach((k,i)=>{c.fillStyle=k;c.beginPath();c.arc(-3+i*7.5,-7+i%2*5,3.4,0,7);c.fill()})});at(a,()=>{c.strokeStyle="#8a5a34";c.lineWidth=3;c.beginPath();c.moveTo(-10,8);c.lineTo(16,-6);c.stroke();c.strokeStyle="#e88a3c";c.lineWidth=5;c.beginPath();c.moveTo(16,-6);c.lineTo(22,-9);c.stroke()});hand(b);hand(a)}}
   else if(act==="pass"||act==="pass2"){const q=PQ(t),mine=main?q>=2.5&&q<5:q<1||q>=6.5,at0=main?5:9,q2=!main&&q<1?q+8:q,wind=bump(q2,at0-1.1,at0-.35,at0-.12,at0+.05),fling=bump(q2,at0-.05,at0+.08,at0+.3,at0+.9),inn=main?bump(q,1.7,2.3,2.7,3.3):bump(q,5.7,6.3,6.7,7.3);a=mix2(mix2(L(30,-168),L(-30,-262),wind),L(74,-250),Math.max(fling,inn));b=L(26,-158);post=()=>{if(mine)footballAt(c,a[0],a[1]-sc*9,sc,d*-.5);hand(b);hand(a)}}
   else if(act==="td"){const k=Math.sin(t*1.8)*3;a=L(24,-316+k);b=L(-20,-314-k);clean=true;groove=.6;post=()=>{hand(a);hand(b)}}
+  else if(act==="sax"){const k=Math.sin(t*1.3+n)*4;a=L(50,-176+k*.5);b=L(48,-208+k*.4);clean=true;groove=1;post=()=>{at(L(0,0),()=>{c.translate(29,-258-lx);c.rotate(-.2+k*.012);c.scale(.64,.64);c.translate(46,200);saxShape(c)});hand(b);hand(a)}}
   else if(act==="reach"){a=mix2(L(48,-190),L(72,-246),ez((Math.sin(t*.5)+1)/2));post=()=>hand(a)}
   else if(act==="eat"){const q=(t+n*1.7)%4.4,k=bump(q,.2,.8,1.3,1.9);a=L(40,-162);b=L(46-10*k,-172-68*k);clean=true;post=()=>{if(!food||food==="rib")plateOf(c,a[0]+d*sc*8,a[1]-sc*8,sc*.95);hand(a);food?bite(c,b[0]+d*sc*7,b[1]-sc*8,sc*1.05,d,-.2-.25*k,food):drum2(c,b[0]+d*sc*3,b[1]-sc*9,sc*.9,d*(.5-.9*k));hand(b)}}
   else if(act==="brolly"||act==="parasol"){a=L(34,-206+Math.sin(t*1.5)*(act==="parasol"?6:3));groove=act==="parasol"?.7:0;post=()=>{brollyOf(c,a[0],a[1],sc*1.12,...act==="parasol"?["#ffd23c","#8a3cc8"]:["#1c2036","#343a62"],t);hand(a)}}
@@ -1849,6 +1850,59 @@ function waveIn(c,v,t){
   c.restore();
 }
 const shareA=v=>ease01("share"+v,sharing(v)?1:0,2.6);
+/* a small jazz lounge with the rain coming down outside: grown folks' soul lives here */
+const RJL="Rainy Jazz Lounge";VIBES.push(RJL);POOLS.all.push(RJL);SOUL.splice(1,0,RJL);PAIR[RJL]="Neo-Soul";PAL[RJL]=[[26,15,14],[118,62,38],[255,190,108]];FEEL[RJL]=[.37,.13,.26,.24,.1,.1];
+SMOKERS[RJL]=[[.915,.955,.42,-1,0]];HOME[RJL]=SMOKERS[RJL][0];SOLO[RJL]=[.115,.955,.42,1,"sip"];POSES[RJL]=[""];WAVE[RJL]=["silk",0,1,.655,[255,196,122]];
+pinTo(RJL,"Anthony Hamilton|Kem|Musiq Soulchild|Musiq|Musiq & Aaries|Charlie Wilson|Uncle Charlie|Raheem DeVaughn|Dwele|Eric Roberson|Calvin Richardson|Gerald Levert|LeVert|Eric Ben\u00e9t|Kenny Lattimore|Will Downing|Rahsaan Patterson|Carl Thomas|Jaheim|Lyfe Jennings|Glenn Lewis|Van Hunt|Bilal|Gregory Porter|PJ Morton|BJ The Chicago Kid|Leon Bridges|Javier|Javier Col\u00f3n|Tony Terry|Noel Gourdin|Tweet & Musiq Soulchild|The Hamiltones|Donnie|Frank McComb|Lalah Hathaway & Rahsaan Patterson|Kindred The Family Soul|Major.|Heston|Mike Phillips|Marsha Ambrosius & Anthony Hamilton");
+SPOT.radio=()=>[W*(UP?.765:.825)+U()*26,56];
+const rainyLate=()=>ease01("rjClear",taleN(RJL)===6&&vibe===RJL?1:0,.25),rainyHard=()=>ease01("rjHard",taleN(RJL)===5&&vibe===RJL?1:0,.4);
+function rainPane(c,x,y,w,h,t,i){ // tall window: a lamp, a street out of focus, water running down
+  const clear=rainyLate(),hard=rainyHard();const arch=()=>{c.beginPath();c.moveTo(x,y+h);c.lineTo(x,y+w*.42);c.quadraticCurveTo(x,y,x+w/2,y);c.quadraticCurveTo(x+w,y,x+w,y+w*.42);c.lineTo(x+w,y+h);c.closePath()};c.save();arch();c.save();c.clip();
+  const q=c.createLinearGradient(0,y,0,y+h);q.addColorStop(0,rgb(blend([14,24,48],[52,58,110],clear)));q.addColorStop(.7,rgb(blend([34,54,86],[176,112,120],clear)));q.addColorStop(1,rgb(blend([48,66,92],[246,176,120],clear)));c.fillStyle=q;c.fillRect(x,y,w,h);
+  for(let k=0;k<5;k++){const bh=h*(.24+rnd[k+i*7+3]*.3);c.fillStyle="rgba(10,16,32,.8)";c.fillRect(x+w*k/5-1,y+h-bh,w/5+2,bh);for(let r=0;r<6;r++)if(rnd[(k*11+r*5+i*9)%240]>.6)orb(c,x+w*(k+.5)/5,y+h-bh+h*(.04+r*.05),H*.006,[255,206,130],.35+bands[(k*5+r)%N]*.4)}
+  const lx=x+w*(i?.36:.62),ly=y+h*.36;glow(c,lx,ly,H*.22,[255,196,116],.6+bass*.12);orb(c,lx,ly,H*.026,[255,214,144],.95);c.fillStyle="rgba(8,10,18,.85)";c.fillRect(lx-H*.003,ly+H*.024,H*.006,h);
+  const car=(t*.05+i*.5)%1.6;if(car<1)for(const e of[0,.12])orb(c,x+w*(car*1.3-.15+e),y+h*.93,H*.011,i?[255,90,74]:[236,240,255],.7);
+  const a=(1-clear*.92)*(1+hard*.5);c.strokeStyle=`rgba(196,216,246,${.36*a})`;c.lineWidth=1.3;c.beginPath();const n=Math.round(34+hard*40);for(let k=0;k<n;k++){const sp=.9+rnd[k+9]*.7,f=((rnd[k+31]+t*sp)%1+1)%1,X=x+w*rnd[(k*3+i*17)%240];c.moveTo(X,y+f*h*1.1-h*.05);c.lineTo(X-w*.02,y+f*h*1.1-h*.05+h*.05)}c.stroke();
+  for(let k=0;k<12;k++){const f=((rnd[k+61+i*5]+t*(.03+rnd[k+12]*.05))%1+1)%1,X=x+w*rnd[(k*7+i*11+40)%240]+Math.sin(f*16+k)*w*.012,Y=y+h*f;c.strokeStyle=`rgba(226,236,255,${.26*(1-clear*.6)})`;c.lineWidth=H*.0022;c.beginPath();c.moveTo(X,Y-h*.09);c.lineTo(X,Y);c.stroke();c.fillStyle="rgba(240,246,255,.75)";c.beginPath();c.ellipse(X,Y,H*.0026,H*.004,0,0,7);c.fill()}
+  c.restore();arch();c.strokeStyle="#1d0f0b";c.lineWidth=H*.015;c.stroke();c.lineWidth=H*.006;c.beginPath();c.moveTo(x+w/2,y);c.lineTo(x+w/2,y+h);for(const f of[.36,.68]){c.moveTo(x,y+h*f);c.lineTo(x+w,y+h*f)}c.stroke();c.fillStyle="#2c1710";c.fillRect(x-H*.018,y+h-H*.004,w+H*.036,H*.02);c.restore()}
+function uprightPiano(c,x,y,t){ // from the side of the room, keys going with the song
+  const u=U(),live=taleN(RJL);c.fillStyle="rgba(0,0,0,.45)";c.beginPath();c.ellipse(x,y,u*150,u*13,0,0,7);c.fill();const q=c.createLinearGradient(x-u*130,0,x+u*130,0);q.addColorStop(0,"#2a130c");q.addColorStop(.5,"#5a2c18");q.addColorStop(1,"#30160d");
+  c.fillStyle=q;c.fillRect(x-u*128,y-u*262,u*256,u*250);c.fillStyle="#7a3f22";c.fillRect(x-u*136,y-u*272,u*272,u*13);c.strokeStyle="rgba(255,206,140,.32)";c.lineWidth=u*2.4;for(const e of[-1,1])c.strokeRect(x+(e<0?-u*114:u*8),y-u*244,u*106,u*70);
+  c.fillStyle="#3a1c10";c.fillRect(x-u*132,y-u*142,u*264,u*28);const n=22;for(let i=0;i<n;i++){const e=bands[(i*3)%N]*(live>1?1:.35);c.fillStyle=e>.45?"#ffe6b4":"#f4ecdc";c.fillRect(x+u*(-122+i*11.1),y-u*(150-e*4),u*10,u*15)}c.fillStyle="#120a08";for(let i=0;i<n-1;i++)if(![2,6].includes(i%7))c.fillRect(x+u*(-115+i*11.1),y-u*150,u*6,u*8);
+  c.fillStyle="#2a130c";for(const e of[-122,108])c.fillRect(x+u*e,y-u*116,u*14,u*114);c.fillStyle="#d8a94e";for(const e of[-9,3]){c.beginPath();c.ellipse(x+u*e,y-u*9,u*5,u*2.6,0,0,7);c.fill()}
+  c.fillStyle="#f6eedd";c.fillRect(x-u*34,y-u*206,u*32,u*40);c.fillRect(x+u*1,y-u*206,u*32,u*40);c.fillStyle="#8a7a66";for(let r=0;r<4;r++)for(const e of[-30,5])c.fillRect(x+u*e,y-u*(199-r*9),u*24,u*1.6);
+  c.fillStyle="#d8a94e";c.fillRect(x+u*78,y-u*284,u*30,u*13);c.fillStyle="#f3e6cc";c.fillRect(x+u*86,y-u*312,u*14,u*30);flame(c,x+u*93,y-u*312,u*19,t,2)}
+function saxShape(c){c.lineCap="round";c.lineJoin="round";const path=()=>{c.beginPath();c.moveTo(-34,-206);c.quadraticCurveTo(-8,-222,-2,-194);c.lineTo(0,-62);c.quadraticCurveTo(2,-16,28,-16);c.quadraticCurveTo(52,-18,54,-60);c.stroke()};
+  c.strokeStyle="#a8701a";c.lineWidth=20;path();c.strokeStyle="#e8b448";c.lineWidth=12;path();c.strokeStyle="rgba(255,244,200,.7)";c.lineWidth=3;path();c.fillStyle="#c98f2c";c.beginPath();c.moveTo(43,-56);c.lineTo(65,-56);c.lineTo(88,-118);c.lineTo(28,-112);c.closePath();c.fill();c.fillStyle="#5b3a0c";c.beginPath();c.ellipse(58,-115,29,6,-.1,0,7);c.fill();c.strokeStyle="#17120e";c.lineWidth=8;c.beginPath();c.moveTo(-34,-206);c.lineTo(-46,-200);c.stroke();c.fillStyle="#fff0bd";for(let i=0;i<6;i++){c.beginPath();c.arc(4,-176+i*18,4+bands[i*7]*2,0,7);c.fill()}}
+function standSax(c,x,y,s,t){c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle="#241612";c.lineWidth=5;c.beginPath();c.moveTo(-22,2);c.lineTo(4,-60);c.lineTo(30,2);c.stroke();saxShape(c);c.restore()}
+scene[RJL]=(c,p,t)=>{
+  const u=U(),fl=H*.86,rail=H*.62,clear=rainyLate();
+  brick(c,0,0,W,rail,rgb(blend(p[0],p[1],.52)));for(let i=0;i<46;i++){c.fillStyle=`rgba(${i%2?"0,0,0":"255,170,110"},${i%2?.13:.05})`;c.fillRect(W*rnd[i+3],Math.floor(rnd[i+90]*36)*H*.017,H*.05,H*.016)}
+  c.fillStyle=rgb(blend(p[0],[92,44,26],.75));c.fillRect(0,rail,W,fl-rail);c.fillStyle="rgba(0,0,0,.26)";for(let i=0;i<=26;i++)c.fillRect(W*i/26-u*1.5,rail,u*3,fl-rail);c.fillStyle=rgb(blend(p[1],[150,84,46],.5));c.fillRect(0,rail-u*8,W,u*13);
+  ground(c,fl,rgb(blend(p[0],[62,30,18],.55)),rgb(blend(p[0],[0,0,0],.45)));c.strokeStyle="rgba(0,0,0,.3)";c.lineWidth=1.4;c.beginPath();for(let i=-14;i<=14;i++){c.moveTo(W/2+i*W*.05,fl);c.lineTo(W/2+i*W*.11,H)}c.stroke();
+  const wy=H*.1,wh=H*(UP?.44:.4),ww=UP?W*.2:W*.155,lx=UP?-W*.03:W*.018,rx=UP?W*.84:W*.832;
+  for(const [x,d] of[[lx,1],[rx,-1]]){glow(c,x+ww/2,wy+wh*.5,H*.42,blend([96,134,196],[255,176,130],clear),.24)}
+  rainPane(c,lx,wy,ww,wh,t,0);rainPane(c,rx,wy,ww,wh,t,1);
+  for(const x of[lx+ww/2,rx+ww/2]){c.save();c.translate(x,H*.93);c.scale(1,.2);glow(c,0,0,H*.2,blend([120,160,220],[255,190,140],clear),.3);c.restore()}
+  quietMid(c,[24,12,10],.62);
+  // brass lamps between the windows and the record
+  for(const x of UP?[W*.79]:[W*.196,W*.806]){const e=.55+bass*.25;glow(c,x,H*.3,H*.2,[255,186,100],e);c.fillStyle="#c9963e";c.fillRect(x-u*4,H*.3,u*8,u*42);c.fillStyle="#ffdca0";c.beginPath();c.moveTo(x-u*13,H*.3-u*26);c.lineTo(x+u*13,H*.3-u*26);c.lineTo(x+u*21,H*.3+u*8);c.lineTo(x-u*21,H*.3+u*8);c.fill()}
+  
+  uprightPiano(c,W*(UP?.13:.082),H*.94,t);if(taleN(RJL)!==3&&taleN(RJL)!==6)standSax(c,W*(UP?.5:.152),H*.955,u*1.05,t);
+  // side table with an old radio, a lamp and a glass
+  const x=W*(UP?.765:.825),y=H*.955,T=y-u*150;c.fillStyle="rgba(0,0,0,.4)";c.beginPath();c.ellipse(x,y,u*62,u*9,0,0,7);c.fill();c.fillStyle="#3a1c10";c.fillRect(x-u*5,T,u*10,u*148);c.beginPath();c.ellipse(x,y-u*3,u*34,u*7,0,0,7);c.fill();c.fillStyle="#6e3a20";c.beginPath();c.ellipse(x,T,u*66,u*11,0,0,7);c.fill();
+  c.fillStyle="#8a4a26";c.beginPath();c.roundRect(x-u*50,T-u*70,u*84,u*70,[u*34,u*34,u*4,u*4]);c.fill();c.strokeStyle="#d8a464";c.lineWidth=u*2.4;c.stroke();c.fillStyle="#2a130c";c.beginPath();c.arc(x-u*8,T-u*42,u*20,0,7);c.fill();c.strokeStyle="#d8a464";c.lineWidth=u*1.8;c.beginPath();for(let i=-2;i<3;i++){c.moveTo(x-u*24,T-u*(42+i*7));c.lineTo(x+u*8,T-u*(42+i*7))}c.stroke();glow(c,x-u*8,T-u*12,u*34,[255,206,120],.5+level*.4);c.fillStyle="#ffe2a4";c.fillRect(x-u*34,T-u*17,u*52,u*8);c.fillStyle="#c8321f";c.fillRect(x-u*(30-22*(1+Math.sin(t*.2))),T-u*18,u*2.4,u*10);
+  c.fillStyle="rgba(214,226,246,.35)";c.fillRect(x+u*40,T-u*30,u*19,u*28);c.fillStyle="#b8661e";c.fillRect(x+u*42,T-u*15,u*15,u*12);
+  for(let i=0;i<4;i++)glow(c,W*sideX((rnd[i+12]+t*.006)%1),H*(.4+rnd[i+22]*.4),H*.28,[210,190,170],.06);
+  const z=c.createRadialGradient(W/2,H*.55,H*.5,W/2,H*.55,Math.hypot(W,H)*.6);z.addColorStop(0,"rgba(10,5,6,0)");z.addColorStop(1,"rgba(10,5,6,.36)");c.fillStyle=z;c.fillRect(0,0,W,H);grain(c,t,.08)};
+Object.assign(FIRST,{[RJL]:"knobs>radio"});TALE[RJL]=["mug","dance","toast","rose","strum"];
+const pianoMan=(c,T,p,t)=>guest(c,T,UP?.0:.038,.965,.4,1,"press",p,t,0,1);
+TALES[RJL]=[
+ (c,T,p,t)=>pianoMan(c,T,p,t),
+ (c,T,p,t)=>{pianoMan(c,99,p,t);guest(c,T,UP?.32:.14,.972,.4,2,"sax",p,t,2,1)},
+ (c,T,p,t)=>{const x=UP?.32:.125;beamSoft(c,W*gx(x),t);guest(c,T,x,.97,.41,3,"mic",p,t,1)},
+ (c,T,p,t)=>{guest(c,T,UP?.1:.06,.965,.38,5,"dance",p,t,2,1);guest(c,Math.max(0,T-.8),UP?.26:.128,.97,.41,1,"dance",p,t,3,-1)},
+ (c,T,p,t)=>{pianoMan(c,T,p,t);guest(c,Math.max(0,T-1),UP?.32:.14,.972,.4,2,"sax",p,t,2,1);for(let i=0;i<9;i++){const f=(t*.07+i/9)%1,x=W*(UP?.2+f*.4:sideX(((i*.37)%1)*.5))+Math.sin(t+i)*H*.02,y=H*(.72-f*.5);c.fillStyle=`rgba(255,214,140,${.7*Math.sin(f*Math.PI)})`;c.font=`${H*.034}px Georgia,serif`;c.textAlign="center";c.fillText(i%2?"\u266a":"\u266b",x,y)}}];
 /* the hookah lounge: couches both sides, a pipe in front of each, lanterns overhead. The DJ has the right couch to himself */
 const LNG="Hookah Lounge",seatHand={};
 function couchOf(c,x0,x1,y,h,k,end){ // tufted velvet; end: which side has the arm (-1 left, 1 right)
