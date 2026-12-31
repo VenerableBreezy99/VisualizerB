@@ -76,6 +76,11 @@ dialog::backdrop{background:#04050ab8}
 #vibers{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 12px);z-index:4;max-width:60vw;padding:7px 13px 7px 27px;border-radius:99px;background:#0a0d16c4;color:#f4f1ea;font-size:14px;font-weight:600;pointer-events:none}#vibers::before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:9px;background:#5fe08c}body.up #vibers{top:calc(var(--t) + 10px);font-size:12.5px;padding:5px 10px 5px 22px}body.up #vibers::before{left:9px;width:7px;height:7px}
 #vibebox{max-height:94vh;overflow:auto}#vibebox label{display:block;font-size:14px;margin:14px 0 4px}#vname{width:100%;font:17px inherit;font-family:inherit;padding:11px;border-radius:10px;border:1px solid #ffffff40;background:#07090f;color:#fff}#vchar{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}#vchar>div{text-align:center}#vface{position:static;display:block;width:125px;height:150px;border-radius:14px;background:#2a1420;margin-bottom:6px}#vchar>button{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff40;background:none;color:#fff;font-size:26px;cursor:pointer}#vtones{display:flex;justify-content:center;gap:10px;margin-top:10px}#vchar[hidden]+#vtones{display:none}#vtones button{width:32px;height:32px;border-radius:50%;border:2px solid #ffffff30;cursor:pointer}#vtones button[aria-pressed=true]{border-color:#ffc27a;box-shadow:0 0 0 2px #ffc27a}#vroll h3{font-size:14px;font-weight:600;margin:18px 0 8px;color:#f4f1eacc}.faces{display:flex;flex-wrap:wrap;gap:10px}.faces>div{position:relative}.faces>div>:first-child{display:block;width:84px;padding:6px 4px;border-radius:12px;border:1px solid #ffffff26;background:#07090f;color:#f4f1ea;font:inherit;font-size:13px;text-align:center}.faces>div>button:first-child{cursor:pointer}.faces canvas{position:static;display:block;width:60px;height:60px;margin:0 auto 5px;border-radius:50%;background:#2a1420}.faces b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.faces i{display:block;font-style:normal;font-size:11.5px;color:#f4f1ea99}.faces .cut{position:absolute;right:-8px;top:-8px;width:28px;height:28px;border-radius:50%;border:1px solid #ffffff40;background:#1b1e2a;color:#fff;font-size:16px;line-height:1;cursor:pointer;padding:0}#vmsg{color:#ffc27a;min-height:1.3em;margin-top:6px}
 dialog h2{font-size:24px;margin-bottom:10px}dialog p{color:#c9ccd6}dialog ol{padding-left:22px}dialog .row{display:flex;gap:10px;margin-top:20px}
+#monthbox{max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:22px 24px calc(env(safe-area-inset-bottom) + 22px)}#mtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}#mtop h2{margin:0;text-align:center}#mtop button{width:44px;height:44px;padding:0;border-radius:50%;font-size:24px;line-height:1}#mtop button:disabled{opacity:.25}
+.mtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mtiles div{background:#ffffff12;border-radius:12px;padding:12px 14px}.mtiles b{display:block;white-space:nowrap;font-size:min(25px,5.1vw);line-height:1.15;letter-spacing:-.01em}.mtiles span,.mlist span{color:#b3b6c2;font-size:14px}
+.mline{margin:14px 0 18px;font-size:15px}.mdays{display:flex;align-items:flex-end;gap:2px;height:84px}.mdays i{flex:1;background:#8f94a6;border-radius:3px 3px 0 0;min-height:2px}.mdays .hot{background:#ffc27a}.mscale{display:flex;justify-content:space-between;font-size:13px;color:#b3b6c2;margin-top:5px}.mbest{color:#ffc27a}
+#mbody h3{font-size:17px;margin:22px 0 4px}dialog .mlist{padding:0;list-style:none;counter-reset:m}.mlist li{counter-increment:m;display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff17}.mlist li::before{content:counter(m);width:22px;flex:none;color:#b3b6c2;font-variant-numeric:tabular-nums}.mlist li>div{min-width:0}.mlist li>div:first-of-type{flex:1}.mlist b,.mlist span{display:block;overflow-wrap:anywhere;font-weight:600;font-size:16px}.mlist span{font-weight:400;font-size:14px}.mnum{text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.mall{margin-top:12px;width:100%}.mfoot,.mnone{font-size:14px;margin-top:16px}#mfill{margin:18px 0 0}#mwipe{margin-left:auto;background:none;border-color:transparent;color:#b3b6c2}
 #web label{display:block;font-size:14px;margin:14px 0 4px}#web input{width:100%;font:16px ui-monospace,Menlo,monospace;padding:12px;border-radius:10px;border:1px solid #ffffff40;background:#07090f;color:#fff}#web input:focus-visible{outline:3px solid #ffc27a}#web summary{cursor:pointer;margin:6px 0;color:#ffc27a}#web ol{padding-left:20px;font-size:15px}#web li{margin:7px 0}#web code{user-select:all;overflow-wrap:anywhere;background:#ffffff1a;padding:2px 6px;border-radius:5px}#webown{display:block;margin:10px auto 0;background:none;border:0;color:#c3c5cf;font:14px inherit;font-family:inherit;text-decoration:underline;padding:10px;cursor:pointer}#webcopy{padding:4px 10px;font-size:13px}#web .src{margin-top:12px}
 #tvurl{font-size:clamp(22px,4.4vw,31px);font-weight:700;background:#f2efe8;color:#07090f;border-radius:10px;padding:12px 16px;margin-top:12px;user-select:all;overflow-wrap:anywhere}
 body.tv #bar,body.tv #pick,body.tv #more{display:none!important}
@@ -124,6 +129,7 @@ body.up #note{top:calc(var(--t) + 12px);width:max-content}
 </div></main>
 <div id="clock" role="img"></div><div id="vibers" role="status" hidden></div>
 <dialog id="vibebox" aria-labelledby="vh"><h2 id="vh">Let people see you vibing?</h2><p id="vtxt"></p><label for="vname">Your name</label><input id="vname" maxlength="14" autocomplete="off" spellcheck="false"><div id="vchar"><button id="vprev" type="button" aria-label="Previous character">&#8249;</button><div><canvas id="vface" width="300" height="360"></canvas><b id="vlook"></b></div><button id="vnext" type="button" aria-label="Next character">&#8250;</button></div><div id="vtones"></div><p id="vmsg" role="status"></p><div class="row"><button id="vyes" class="src main"><b>Count me in</b></button><button id="vno" class="src"><b>Keep me private</b></button></div><div id="vroll"></div></dialog>
+<dialog id="monthbox" aria-labelledby="mh"><div id="mtop"><button id="mprev" aria-label="Earlier month">&#8249;</button><h2 id="mh"></h2><button id="mnext" aria-label="Later month">&#8250;</button></div><div id="mbody"></div><button id="mfill" class="src" hidden><b>Count songs when this is closed</b><span>Asks Spotify for your last 50 songs each time you open it. You’ll sign in once more.</span></button><div class="row"><button id="mclose">Close</button><button id="mwipe">Erase</button></div></dialog>
 <div id="note" role="status" hidden></div>
 <div id="deck" role="group" aria-label="Playback">
 <button id="pv" aria-label="Previous song" title="Previous (left arrow)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h3v14H3zM18 3v14L7 10z"/></svg></button>
@@ -2957,7 +2963,7 @@ const ab=add("Auto-change",()=>{auto=!auto;lastAuto=performance.now();sync()});
 const fb=add("Full screen",full);fb.hidden=PHONE&&!document.documentElement.requestFullscreen;const sb=add("Sound",()=>stop());sb.title="Choose what the visuals listen to";
 const pk=document.createElement("select");for(const [v,l] of[["off","Off"],["on","On"],["greet","Change the greeting"],["photos","Add family photos"]]){const o=opt(pk,v,l);if(v==="photos"&&!LOCAL)o.hidden=true}
 pk.onchange=()=>partyChoice(pk.value);const pm=menu(pk,"Party");
-const tb=add("TV / Phone",()=>{tvAsk("/tv");$("tvbox").showModal()});tb.hidden=!LOCAL;tb.title="Show it on your TV or phone";const vibeBtn=add("Who’s vibing: off",()=>vibeCard());vibeBtn.hidden=true;const iv=add("Invite",invite);iv.hidden=true;iv.title="Send someone a link that only needs their own Spotify sign-in";const so=add("Sign out",()=>spOut("Signed out of Spotify on this device."));so.hidden=!WEB;if(WEB)add("Open Spotify",()=>{location.href="spotify:"});
+const tb=add("TV / Phone",()=>{tvAsk("/tv");$("tvbox").showModal()});tb.hidden=!LOCAL;tb.title="Show it on your TV or phone";const mo=add("My month",()=>recapOpen());mo.hidden=TV||!WEB&&!LOCAL;mo.title="Songs, plays and time, month by month";const vibeBtn=add("Who’s vibing: off",()=>vibeCard());vibeBtn.hidden=true;const iv=add("Invite",invite);iv.hidden=true;iv.title="Send someone a link that only needs their own Spotify sign-in";const so=add("Sign out",()=>spOut("Signed out of Spotify on this device."));so.hidden=!WEB;if(WEB)add("Open Spotify",()=>{location.href="spotify:"});
 const lk=document.createElement("select");lk.setAttribute("aria-label","Look");for(const i of[3,0,1,2])opt(lk,i,MODES[i]);
 lk.onchange=()=>{lastAuto=performance.now();setMode(+lk.value);lk.blur()};const lm=menu(lk,"Look");
 function sync(){document.body.classList.toggle("flat",mode!==3);lk.value=mode;cb.textContent="Color: "+names[color];ab.setAttribute("aria-pressed",auto);const v=mode===3;cb.hidden=ab.hidden=v;vb.hidden=kb.hidden=!v;of.hidden=of.disabled=!mine;vb.value=mine||lockV||pool;oa.textContent="Auto: all vibes"+(!lockV&&pool==="all"?" ("+vibe+")":"");oh.textContent="Auto: hip-hop"+(!lockV&&pool==="hip"?" ("+vibe+")":"");os.textContent="Auto: soul and R&B"+(!lockV&&pool==="soul"?" ("+vibe+")":"");pk.value=party?"on":"off";const six=SIX.includes(vibe)&&mode===3&&!!source&&!TV;$("six").hidden=!six;if(six){$("s-mood").textContent=vibe;$("six").style.setProperty("--ac",rgb(MOOD[vibe].a));$("s-mic").setAttribute("aria-pressed",source==="mic");$("s-beat").setAttribute("aria-pressed",source==="beat");$("s-up").setAttribute("aria-pressed",source==="file")};vm();lm();pm()}
@@ -2966,7 +2972,7 @@ function full(){document.fullscreenElement?document.exitFullscreen():document.do
 let idle;function poke(){document.body.classList.remove("idle");clearTimeout(idle);idle=setTimeout(()=>{if(source&&!openMenu&&!pick.classList.contains("open"))document.body.classList.add("idle")},3000)}
 for(const e of["mousemove","mousedown","keydown","touchstart"])addEventListener(e,poke,{passive:true});
 $("bar").addEventListener("click",e=>{if(e.detail&&!openMenu)document.activeElement.blur()});
-addEventListener("keydown",e=>{if(!source||$("tvbox").open||e.target===vb||e.target===lk||e.metaKey||e.ctrlKey||e.altKey)return;const mk={MediaPlayPause:"playpause",MediaTrackNext:"next",MediaTrackPrevious:"prev"}[e.key];if(TV&&mk){e.preventDefault();press(mk);return}if("1234".includes(e.key)){lastAuto=performance.now();setMode([3,0,1,2][+e.key-1])}else if(e.key==="Escape")closePick();else if(document.body.classList.contains("live")&&[" ","ArrowLeft","ArrowRight"].includes(e.key)&&e.target.tagName!=="BUTTON"){e.preventDefault();press({" ":"playpause",ArrowLeft:"prev",ArrowRight:"next"}[e.key])}else if(e.key==="c")(mode===3?kb:cb).click();else if(e.key==="v"&&mode===3){const o=[...vb.options].filter(x=>x.value!=='forget');choose(o[(o.indexOf(vb.selectedOptions[0])+1)%o.length].value)}else if(e.key==="a"&&mode<3)ab.click();else if(e.key==="f")full()});
+addEventListener("keydown",e=>{if(!source||$("tvbox").open||$("monthbox").open||e.target===vb||e.target===lk||e.metaKey||e.ctrlKey||e.altKey)return;const mk={MediaPlayPause:"playpause",MediaTrackNext:"next",MediaTrackPrevious:"prev"}[e.key];if(TV&&mk){e.preventDefault();press(mk);return}if("1234".includes(e.key)){lastAuto=performance.now();setMode([3,0,1,2][+e.key-1])}else if(e.key==="Escape")closePick();else if(document.body.classList.contains("live")&&[" ","ArrowLeft","ArrowRight"].includes(e.key)&&e.target.tagName!=="BUTTON"){e.preventDefault();press({" ":"playpause",ArrowLeft:"prev",ArrowRight:"next"}[e.key])}else if(e.key==="c")(mode===3?kb:cb).click();else if(e.key==="v"&&mode===3){const o=[...vb.options].filter(x=>x.value!=='forget');choose(o[(o.indexOf(vb.selectedOptions[0])+1)%o.length].value)}else if(e.key==="a"&&mode<3)ab.click();else if(e.key==="f")full()});
 /* settings live with the helper so the TV shows the same thing */
 function setParty(v){party=!!v;if(party){setMode(3);loadPhotos()}sync()}
 if(PHONE){ // phone: one menu button, a sheet from the bottom, a song panel when upright, swipes
@@ -3063,12 +3069,12 @@ let spNap=0,spLast=null,spFresh=null;const reply=(d,ok=true)=>({ok,json:async()=
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),dice=n=>b64(crypto.getRandomValues(new Uint8Array(n)));
 async function spLogin(id){
   const v=dice(48),state=dice(12);SP.set("id",id);SP.set("pkce",{v,state});
-  location.href="https://accounts.spotify.com/authorize?"+new URLSearchParams({client_id:id,response_type:"code",redirect_uri:HOME_URL,state,scope:"user-read-currently-playing user-modify-playback-state",code_challenge_method:"S256",code_challenge:b64(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)))});
+  location.href="https://accounts.spotify.com/authorize?"+new URLSearchParams({client_id:id,response_type:"code",redirect_uri:HOME_URL,state,scope:"user-read-currently-playing user-modify-playback-state"+(SP.get("want")?" user-read-recently-played":""),code_challenge_method:"S256",code_challenge:b64(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)))});
 }
 async function spToken(body){
   const r=await fetch("https://accounts.spotify.com/api/token",{method:"POST",body:new URLSearchParams({client_id:SP.get("id")||"",...body})}),d=await r.json().catch(()=>({}));
   if(!r.ok){if(d.error==="invalid_grant")spOut("Your Spotify sign-in ran out. Connect again to keep going.");throw new Error(d.error||"token")}
-  const old=SP.get("tok")||{};SP.set("tok",{a:d.access_token,r:d.refresh_token||old.r,till:Date.now()+(d.expires_in-90)*1000});return d.access_token;
+  if(typeof d.scope==="string")SP.set("scope",d.scope);const old=SP.get("tok")||{};SP.set("tok",{a:d.access_token,r:d.refresh_token||old.r,till:Date.now()+(d.expires_in-90)*1000});return d.access_token;
 }
 function spKey(){const t=SP.get("tok");if(!t)return Promise.reject(new Error("signed out"));if(Date.now()<t.till)return Promise.resolve(t.a);return spFresh=spFresh||spToken({grant_type:"refresh_token",refresh_token:t.r}).finally(()=>spFresh=null)}
 async function spCall(path,method="GET",again=true){
@@ -3097,6 +3103,74 @@ async function webAsk(path,opt){
   if(p.startsWith("/do/")){const w=p.slice(4),r=w==="next"?await spCall("next","POST"):w==="prev"?await spCall("previous","POST"):await spCall(spLast&&spLast.state==="playing"?"pause":"play","PUT");if(r.status===404)note("Open Spotify and press play there first, then these buttons take over.",6000);return reply({},r.ok)}
   return reply([]);
 }
+/* MY MONTH. A listening diary that lives only in this browser: which songs, how many times, how long. Nothing is sent anywhere.
+   A play is 30 seconds heard (or half of a short song). Months are kept one by one and the oldest go after two years */
+const DAY=(t=Date.now())=>{const d=new Date(t);return[d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),d.getDate(),d.getHours()]},LOGS=!TV&&(WEB||LOCAL);
+const monthOf=m=>{const o=SP.get("log."+m);return o&&o.s?o:{s:{},d:{},h:Array(24).fill(0),pod:0}},months=()=>{const a=[];try{for(let i=0;i<localStorage.length;i++){const m=/^sp\.log\.(\d{4}-\d\d)$/.exec(localStorage.key(i));if(m)a.push(m[1])}}catch{}return a.sort()};
+function logAdd(name,artist,ms,plays,t,pod){ // the one place that writes
+  ms=Math.round(ms);if(!(ms>0)&&!plays)return;const [m,d,h]=DAY(t),o=monthOf(m);if(!SP.get("logfrom")){SP.set("logfrom",Date.now());try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch{}}
+  if(pod)o.pod+=ms;else{const k=(plain(name)||name)+"|"+(plain(artist)||artist),e=o.s[k]||=[name,artist,0,0];e[2]+=plays;e[3]+=ms;const q=o.d[d]||=[0,0];q[0]+=plays;q[1]+=ms;o.h[h]+=ms}
+  SP.set("log."+m,o);const all=months();if(all.length>25)SP.set("log."+all[0],null)}
+let hear=null; // the song being heard right now: {k,name,artist,pod,dur,ms,done,start,pos,go,at,cut}
+const heardList=()=>{const a=SP.get("heard");return Array.isArray(a)?a:[]},hearSave=()=>{if(!hear||hear.pod)return;const a=heardList(),i=a.findIndex(q=>q.i===hear.start),q={i:hear.start,k:hear.k,e:hear.at,ms:Math.round(hear.ms),p:hear.done?1:0,c:hear.cut?1:0};if(i>=0)a[i]={...a[i],...q};else a.push(q);SP.set("heard",a.slice(-90))};
+function logStep(d,now=Date.now()){ // called with every answer about what is playing
+  if(!LOGS)return;const on=!!(d&&d.name&&d.state==="playing"),k=d&&d.name?d.name+"|"+(d.artist||""):"",pos=d?+d.pos||0:0,dur=d?(+d.dur||0)/1000:0,h=hear;
+  const give=(sec,t=now)=>{if(!(sec>0)||!hear)return;const q=hear;q.ms+=sec*1000;const need=Math.min(30,q.dur?q.dur/2:30),hit=!q.done&&q.ms>=need*1000-1&&!q.pod;if(hit)q.done=true;logAdd(q.name,q.artist,sec*1000,hit?1:0,t,q.pod)};
+  const begin=()=>{hear=k?{k,name:d.name,artist:d.artist||"",pod:isPod(d),dur,ms:0,done:false,start:now-Math.round(pos*1000),pos,go:on,at:now,cut:false}:null};
+  if(!h){if(on){begin();hearSave()}return}
+  const wall=Math.max(0,(now-h.at)/1000),long=wall>20,left=Math.max(0,h.dur-h.pos);
+  const again=k===h.k&&on&&h.go&&h.dur>0&&pos<h.pos-3&&wall>=left-6&&pos<=wall-left+8; // it ended and came round again
+  if(k===h.k&&!again){
+    if(h.go){const moved=pos-h.pos;if(moved>=-1.5&&moved<=wall+3)give(Math.min(wall,Math.max(0,moved)));else if(!long)give(Math.min(wall,8));else h.cut=true} // a jump inside the song still counts the seconds in between
+    h.pos=pos;h.go=on;h.at=now;h.dur=dur||h.dur;hearSave();return}
+  // a different record, or the same one from the top
+  let used=0;if(h.go){const through=k&&on&&Math.abs(wall-left-pos)<8;if(!long||through){used=Math.min(wall,left);if(!long&&k&&pos<wall)used=Math.min(used,Math.max(0,wall-pos));give(used,h.at)}else h.cut=true}
+  h.at=now;hearSave();begin();if(on&&hear){const lead=Math.min(pos,Math.max(0,wall-used));if(h.go&&lead>0&&!long)give(lead);else if(pos<9&&!long)give(Math.min(pos,wall))}hearSave()}
+/* optional: Spotify's own list of the last 50 songs fills in what played while this page was closed. Off until he turns it on */
+const fillOn=()=>WEB&&/user-read-recently-played/.test(SP.get("scope")||"");let filling=false,filledAt=0;
+async function fillIn(force){
+  if(!fillOn()||!SP.get("tok")||filling||!force&&Date.now()-filledAt<54e4||Date.now()<spNap)return false;filling=true;filledAt=Date.now();
+  try{const r=await fetch("https://api.spotify.com/v1/me/player/recently-played?limit=50",{headers:{Authorization:"Bearer "+await spKey()}});if(r.status===403){SP.set("scope","");return false}if(r.status===429)spNap=Date.now()+Math.min(120,+r.headers.get("Retry-After")||10)*1000;if(!r.ok)return false;
+    fillWith((await r.json()).items||[]);return true}catch{return false}finally{filling=false}}
+function fillWith(items){
+  const seen=SP.get("filled")||0,a=heardList(),L=items.filter(q=>q&&q.track&&q.track.name&&q.played_at).map(q=>({t:Date.parse(q.played_at),name:q.track.name,artist:(q.track.artists||[]).map(x=>x.name).join(", "),dur:+q.track.duration_ms||0})).filter(q=>q.t>0).sort((x,y)=>x.t-y.t);let top=seen,hold=false;
+  L.forEach((q,i)=>{if(q.t<=seen||hold)return;
+    const gaps=[i?q.t-L[i-1].t:1/0,i<L.length-1?L[i+1].t-q.t:1/0],est=Math.max(3e4,Math.min(q.dur||18e4,Math.max(...gaps))), // a skipped song is as long as the space it had
+      m=a.filter(z=>z.k===q.name+"|"+q.artist&&!z.m&&q.t>z.i-9e4&&q.t<Math.max(z.e,z.i+q.dur)+9e4).sort((x,y)=>x.i-y.i)[0];
+    if(m&&hear&&hear.start===m.i){hold=true;return} // still playing, so it is counted live
+    top=Math.max(top,q.t);if(!m)return logAdd(q.name,q.artist,est,1,q.t);
+    m.m=1;const extra=m.c||!m.p?Math.max(0,est-m.ms):0;if(extra||!m.p)logAdd(q.name,q.artist,extra,m.p?0:1,q.t);m.ms+=extra;m.p=1});
+  if(top>seen)SP.set("filled",top);SP.set("heard",a)}
+/* the recap */
+const mLen=ms=>{const m=Math.round(ms/6e4);return m<1&&ms>0?"1 min":m<60?m+" min":m>=6000?Math.round(m/60).toLocaleString("en-US")+" hr":Math.floor(m/60)+" hr"+(m%60?" "+m%60+" min":"")},times=n=>n===1?"1 play":n.toLocaleString("en-US")+" plays",monthName=(m,o={month:"long",year:"numeric"})=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString("en-US",o);
+function recapOf(m){
+  const o=monthOf(m),S=Object.values(o.s),A={};let ms=0,plays=0;for(const [,a,n,t] of S){ms+=t;plays+=n;const who=a.split(", ")[0]||"Unknown",q=A[plain(who)||who]||=[who,0,0];q[1]+=n;q[2]+=t}
+  const [now,today]=DAY(),len=new Date(+m.slice(0,4),+m.slice(5),0).getDate(),from=SP.get("logfrom"),first=Math.min(...Object.keys(o.d).map(Number),from&&DAY(from)[0]===m?DAY(from)[1]:m===now?today:len),begun=months()[0]===m?first:1,days=Math.max(1,(m===now?today:len)-begun+1);
+  return{m,ms,plays,pod:o.pod,songs:S.filter(q=>q[2]||q[3]>=3e4).sort((x,y)=>y[2]-x[2]||y[3]-x[3]),artists:Object.values(A).filter(q=>q[1]||q[2]>=3e4).sort((x,y)=>y[2]-x[2]),days:Array.from({length:len},(_,i)=>o.d[i+1]||[0,0]),len,avg:ms/days,begun,hour:o.h.indexOf(Math.max(...o.h))}}
+let recapM=null,recapAll=false;
+function recapDraw(){
+  const all=months(),now=DAY()[0];if(!all.includes(now))all.push(now);if(!all.includes(recapM))recapM=now;const i=all.indexOf(recapM),R=recapOf(recapM),B=$("mbody"),el=(tag,cls,text,par=B)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;par.append(e);return e};
+  $("mh").textContent=monthName(recapM);$("mprev").disabled=i<=0;$("mnext").disabled=i>=all.length-1;B.textContent="";
+  if(!R.plays&&!R.ms&&!R.pod)el("p","mnone","Nothing yet. Play something.");else{
+    const T=el("div","mtiles");for(const [v,l] of[[mLen(R.ms),"listened"],[R.plays.toLocaleString("en-US"),R.plays===1?"play":"plays"],[R.songs.length.toLocaleString("en-US"),R.songs.length===1?"song":"songs"],[R.artists.length.toLocaleString("en-US"),R.artists.length===1?"artist":"artists"]]){const d=el("div","",null,T);el("b","",v,d);el("span","",l,d)}
+    const bits=["About "+mLen(R.avg)+" a day"],P=i>0&&recapOf(all[i-1]);if(P&&P.avg>6e4){const c=Math.round((R.avg/P.avg-1)*100);bits.push(c?Math.abs(c)+"% "+(c>0?"more":"less")+" a day than "+monthName(all[i-1],{month:"long"}):"same as "+monthName(all[i-1],{month:"long"}))}if(R.ms>36e5)bits.push("mostly around "+((R.hour+11)%12+1)+(R.hour<12?" AM":" PM"));if(R.pod>6e4)bits.push(mLen(R.pod)+" of podcasts");el("p","mline",bits.join(" · "));
+    const top=Math.max(1,...R.days.map(q=>q[1])),D=el("div","mdays");D.setAttribute("role","img");const best=R.days.findIndex(q=>q[1]===top);D.setAttribute("aria-label","Listening by day. Most on "+monthName(recapM,{month:"long"})+" "+(best+1)+", "+mLen(top));R.days.forEach((q,j)=>{const b=el("i",j===best&&R.ms?"hot":"",null,D);b.style.height=(q[1]?Math.max(6,q[1]/top*100):2)+"%";b.title=(j+1)+": "+mLen(q[1])+", "+times(q[0])});
+    const X=el("div","mscale");el("span","","1",X);if(R.ms)el("span","mbest","Most on the "+(best+1)+(["th","st","nd","rd"][(best+1)%10>3||~~((best+1)%100/10)===1?0:(best+1)%10])+": "+mLen(top),X);el("span","",R.len,X);
+    const list=(h,rows,n)=>{if(!rows.length)return;el("h3","",h);const O=el("ol","mlist");for(const [a,b,p,t] of rows.slice(0,n)){const l=el("li","",null,O),w=el("div","",null,l);el("b","",a,w);if(b)el("span","",b,w);const z=el("div","mnum",null,l);el("b","",times(p),z);el("span","",mLen(t),z)}};
+    list("Top artists",R.artists.map(q=>[q[0],"",q[1],q[2]]),5);list(recapAll?"Every song":"Top songs",R.songs,recapAll?500:10);
+    if(R.songs.length>10){const b=el("button","mall",recapAll?"Show fewer":"Every song ("+R.songs.length+")");b.onclick=()=>{recapAll=!recapAll;recapDraw();const n=B.querySelector(".mall");n&&n.focus({preventScroll:true})}}
+    const from=SP.get("logfrom");if(from&&DAY(from)[0]===recapM&&DAY(from)[1]>1)el("p","mfoot","Counting since "+new Date(from).toLocaleDateString("en-US",{month:"long",day:"numeric"})+".")}
+  $("mfill").hidden=!WEB||fillOn()||!SP.get("tok");$("mwipe").hidden=!R.plays&&!R.ms&&!R.pod;$("mwipe").textContent="Erase";$("mwipe").dataset.sure=""}
+function recapOpen(m){recapM=m||DAY()[0];recapAll=false;recapDraw();const x=$("monthbox");if(!x.open)x.showModal();x.scrollTop=0;$("mclose").focus({preventScroll:true});fillIn(true).then(ok=>{if(ok&&x.open)recapDraw()})}
+function recapDue(){ // once, the first time he plays something in a new month
+  if(!LOGS||!source||document.hidden||document.querySelector("dialog[open]")||openMenu)return;const now=DAY()[0],seen=SP.get("recap");if(!seen){SP.set("recap",now);return}if(seen===now)return;const last=months().filter(m=>m<now).pop();if(fillOn()&&(!filledAt||filling))return;SP.set("recap",now);if(!last||last<seen||monthOf(last).s&&recapOf(last).plays<5)return;recapOpen(last);if(STICK){let t=setTimeout(()=>$("monthbox").close(),45e3);$("monthbox").addEventListener("keydown",()=>clearTimeout(t),{once:true})}}
+if(LOGS){
+  const x=$("monthbox"),go=d=>{const a=months(),n=DAY()[0];if(!a.includes(n))a.push(n);recapM=a[Math.max(0,Math.min(a.length-1,a.indexOf(recapM)+d))];recapAll=false;recapDraw();x.scrollTop=0};
+  $("mprev").onclick=()=>go(-1);$("mnext").onclick=()=>go(1);$("mclose").onclick=()=>x.close();x.addEventListener("click",e=>{if(e.target===x)x.close()});
+  x.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();e.stopPropagation();x.scrollBy({top:(e.key==="ArrowDown"?1:-1)*x.clientHeight*.45,behavior:"smooth"})}else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();e.stopPropagation();const b=$(e.key==="ArrowLeft"?"mprev":"mnext");if(!b.disabled)b.click()}});
+  $("mfill").onclick=()=>{SP.set("want",1);spLogin(SP.get("id"))};
+  $("mwipe").onclick=()=>{const b=$("mwipe");if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Erase "+monthName(recapM,{month:"long"})+"?";return}SP.set("log."+recapM,null);recapDraw()};
+  setInterval(()=>{fillIn();recapDue()},5000)}
 /* WHO IS VIBING. Only for people joined by an invite, and only after each of them says yes. Each app says "I'm on" to the others through a public message relay.
    The words are locked with a key made from the invite, so the relay just passes along scrambled bytes. All that is ever in them: a name, a drawn character, on or off */
 const RELAYS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"],people=new Map(),ME={s:dice(9),on:false,since:0,was:0,links:[],key:null,topic:"",room:"",said:0,off:0};
@@ -3152,7 +3226,7 @@ async function nowPlaying(){
     if(d.state==="denied"&&source==="app")note("Allow Terminal to control Spotify: System Settings, Privacy & Security, Automation.",4000);
     if(d.state==="error"&&source==="app")note("Spotify didn’t answer. The details are in the Terminal window.",4000);
     lost=0;const own=source==="file",live=source&&!own&&source!=="beat"&&(source!=="tab"||d.state==="playing"&&!crop),key=(d.name||"")+"|"+(d.artist||"");
-    playing=source!=="app"||d.state==="playing";document.body.classList.toggle("live",!!live||own);
+    if(live)logStep(d);else if(!own)logStep(null);playing=source!=="app"||d.state==="playing";document.body.classList.toggle("live",!!live||own);
     if(live&&d.name){
       const fresh=key!==song;if(!fresh&&info&&+d.pos<4&&info.dur-info.pos<12&&dj.at!=="rest")dj.ready=true; // same song on repeat
       if(fresh){
