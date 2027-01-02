@@ -1253,7 +1253,7 @@ function chainDB(c,d,t,n,txt=playing2()?star.ini:"DB"){if(txt==="DB"&&DJL)return
 // the lit end is read off the finished drawing, so glow and smoke stay on the blunt however his head or body moves
 const tipLog=[[],[]];
 function markTip(c,x=TIP[0]+1.4,y=TIP[1]){const M=c.getTransform(),k=c===g?dpr:1,q=[(M.a*x+M.c*y+M.e)/k,(M.b*x+M.d*y+M.f)/k],L=tipLog[c===g?0:1],z=L[L.length-1];if(z&&(sceneT-z[0]>.35||sceneT<z[0]||Math.hypot(q[0]-z[1],q[1]-z[2])>H*.12))L.length=0;L.push([sceneT,q[0],q[1]]);while(L.length&&sceneT-L[0][0]>3.2)L.shift();return v=>{for(let i=L.length-1;i>0;i--)if(L[i-1][0]<=v){const a=L[i-1],b=L[i],f=Math.max(0,Math.min(1,(v-a[0])/Math.max(1e-4,b[0]-a[0])));return[a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}return L.length?[L[0][1],L[0][2]]:q}}
-function plume(c,X,Y,s,lit,n,t,sway,W2){if(ROOM)return;
+function plume(c,X,Y,s,lit,n,t,sway,W2){if(ROOM)return;if(INK){const tp=lit(t),wp=W2&&W2(t),x=wp?wp[0]:X(tp[0]+15+sway),y=wp?wp[1]:Y(tp[1]-13);asIs(()=>{c.fillStyle=rgb(SKP.tint);c.beginPath();c.arc(x,y,s*4.2,0,7);c.fill();for(let j=0;j<2;j++)for(let i=0;i<26;i++){const f=i/26,g1=(i+1.3)/26,at=v=>[x+s*(Math.sin(v*7-t*1.1+j*1.6)*26*v+(j?14:-4)*v),y-s*v*(j?118:160)];c.strokeStyle=rgb(SKP.ink,.8*(1-f));c.lineWidth=SKP.pen*.9;c.lineCap="round";c.beginPath();c.moveTo(...at(f));c.lineTo(...at(g1));c.stroke()}});return}
   const q=((t+n*3.7)%11+11)%11;
   // ember: always lit, flares on the draw
   const draw=Math.max(0,Math.min(1,(q-1.3)/.5))*(1-ez((q-3)/.6)),e=.62+draw*.75+Math.sin(t*9+n)*.05,tp=lit(t),wp=W2&&W2(t),ex=wp?wp[0]:X(tp[0]+15+sway),ey=wp?wp[1]:Y(tp[1]-13);
@@ -2101,9 +2101,9 @@ function plushDice(c,t){ // jumbo ones, hung off the mirror
 }
 let clkImg=null,clkKey="";
 const clockText=()=>{const d=new Date(),h=d.getHours();return(h%12||12)+":"+String(d.getMinutes()).padStart(2,"0")+(h>11?" PM":" AM")};
-function wallClock(c,dy=0){ // no panel: just the digits, sitting in the scene behind everyone
-  const s=H*(UP?.06:.082)/60,[k,m]=clockText().split(" "),key=k+m+s.toFixed(3)+dpr,pad=14;
-  if(key!==clkKey){clkKey=key;let w=30;for(const v of k)w+=v===":"?17:41;clkImg=document.createElement("canvas");const f=s*dpr;clkImg.width=Math.ceil((w+pad*2)*f);clkImg.height=Math.ceil((60+pad*2)*f);const x=clkImg.getContext("2d");x.scale(f,f);x.translate(pad,pad);x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=9*f;x.shadowOffsetY=1.5*f;x.fillStyle="#fff3dc";let o=0;x.beginPath();
+function wallClock(c,dy=0,ck="#fff3dc"){ // no panel: just the digits, sitting in the scene behind everyone
+  const s=H*(UP?.06:.082)/60,[k,m]=clockText().split(" "),key=k+m+s.toFixed(3)+dpr+ck,pad=14;
+  if(key!==clkKey){clkKey=key;let w=30;for(const v of k)w+=v===":"?17:41;clkImg=document.createElement("canvas");const f=s*dpr;clkImg.width=Math.ceil((w+pad*2)*f);clkImg.height=Math.ceil((60+pad*2)*f);const x=clkImg.getContext("2d");x.scale(f,f);x.translate(pad,pad);x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=9*f;x.shadowOffsetY=1.5*f;if(ck!=="#fff3dc")x.shadowColor="transparent";x.fillStyle=ck;let o=0;x.beginPath();
     for(const v of k){if(v===":"){for(const y of[20,41]){x.moveTo(o+7.6,y);x.arc(o+4,y,3.6,0,7)}o+=17;continue}for(const b of SEG[+v])BARS[b].split(" ").forEach((q,i)=>{const [a,e]=q.split(",").map(Number);i?x.lineTo(o+a,e):x.moveTo(o+a,e)});o+=41}
     x.fill();x.font='700 17px "Avenir Next",Avenir,"Helvetica Neue",sans-serif';x.fillText(m,o,m==="PM"?60:13)}
   const a=c.globalAlpha;c.globalAlpha=a*.8;for(let i=0;i<(jetSuit()?3:1);i++)c.drawImage(clkImg,H*.03+safeL-pad*s,H*.032-pad*s+dy,clkImg.width/dpr,clkImg.height/dpr);c.globalAlpha=a;
@@ -2721,9 +2721,100 @@ function guestDraw(c,v,p,t){const w=visitor.who,f=guestSpot(v);if(!w||visitor.he
 function guestInMirror(c,p,t){const w=visitor.who,a=ez(visitor.here);if(!w||a<.02)return; // a wide mirror, so you can see who is riding along
   const mw=H*(.105+.065*a),mh=H*(.031+.027*a),y=H*(.173+.006*a);c.fillStyle="#0b080c";c.beginPath();c.roundRect(W*.5-mw,y-mh,mw*2,mh*2,H*.022);c.fill();c.strokeStyle="rgba(255,190,122,.4)";c.lineWidth=1.5;c.stroke();c.save();c.beginPath();c.roundRect(W*.5-mw+H*.009,y-mh+H*.008,mw*2-H*.018,mh*2-H*.016,H*.016);c.clip();c.fillStyle=rgb(blend(p[0],p[1],.45));c.fillRect(0,0,W,H*.3);c.globalAlpha*=a;
   asGuest(w,(st,n)=>{const k=.92,h=305*k*.001,x=W*.5-H*.012+Math.sin(t*.4)*H*.005;smoker(c,[x/W,(y+H*.001*k*(st?270:270+0))/H,h,1,st],n%9,p,t,{pal:true,plain:true,still:true,air:true,arm:[x,H],slim:st?slimOf(st,n,p):null})});c.restore()}
-function drawScene(c,v,t){
+/* SKETCH: the whole block in pen and a little wash. Dark ink on warm paper by day, pale ink on indigo after dark.
+   The walking, the two-line limbs and the day and night idea are adapted from line-art-animation, (c) 2026 JDhruv14, MIT License */
+const SK="Sketch";VIBES.push(SK);PAIR[SK]="Mellow";PAL[SK]=[[236,228,212],[196,170,140],[250,240,220]];FEEL[SK]=[.4,.2,.2,.2,.15,.15];OPEN.add(SK);
+SMOKERS[SK]=[[.9,.955,.42,-1,0]];HOME[SK]=SMOKERS[SK][0];SOLO[SK]=[.1,.955,.4,1,"phone"];POSES[SK]=["","cross","crate"];
+const SKP={key:"",paper:[251,247,238],ink:[34,29,31],dk:[34,29,31],night:0,dusk:0,pen:1.3},sm=(a,b,x)=>{const q=Math.max(0,Math.min(1,(x-a)/(b-a)));return q*q*(3-2*q)};
+function skTone(){const d=Math.round(roomDark()*24)/24,k=hasArt?auVivid(tintNow).map(v=>Math.round(v/10)*10):[226,92,66],key=d+"|"+k+"|"+H;if(SKP.key===key)return;const flip=sm(.42,.58,d);SKP.key=key;SKP.night=sm(.45,.8,d);SKP.dusk=d>0&&d<1?Math.sin(d*Math.PI):0;SKP.paper=blend(blend([251,246,236],[25,31,56],sm(.25,.7,d)),k,.05);SKP.ink=blend([36,31,34],[238,229,206],flip);SKP.dk=blend([40,34,38],[13,17,34],flip);SKP.soft=blend([78,68,72],[15,19,38],flip);SKP.tint=blend(k,SKP.paper,.12+.2*SKP.night);{const q=document.createElement('canvas').getContext('2d');q.fillStyle=rgb(SKP.soft);SKP.softs=q.fillStyle}SKP.edge=rgb(blend(SKP.soft,SKP.ink,1-.7*SKP.night));SKP.pen=Math.max(.9,H*.00165);INKS.clear()}
+/* the ink pass. While INK is on, every shape anyone draws becomes paper with a light wash and a pen line round it, whoever they are and whatever they are doing */
+let INK=false,inkOn=null;const INKS=new Map();
+function inkOf(v){let o=INKS.get(v);if(o)return o;if(INKS.size>3000)INKS.clear();let r=0,gg=0,b=0,a=1;const s=String(v);if(s[0]==="#"){const h=s.length<6?[1,2,3].map(i=>parseInt(s[i]+s[i],16)):[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));[r,gg,b]=h;if(s.length===9)a=parseInt(s.slice(7),16)/255}else{const m=s.match(/[\d.]+/g);if(m&&s.startsWith("rgb")){r=+m[0];gg=+m[1];b=+m[2];if(m[3]!==undefined)a=+m[3]}else if(s==="white")r=gg=b=255}
+  const L=(r*.3+gg*.59+b*.11)/255;let k;if(a<.6){k=L<.35?SKP.ink:blend(SKP.paper,[r,gg,b],.3);a*=L<.35?.3:.55}else{const skin=r>gg&&gg>b&&r-b>55&&L<.78;k=L<.2?SKP.soft:blend(SKP.paper,skin?[r*.86,gg*.8,b*.78]:[r,gg,b],skin?.84-.2*SKP.night:L<.5?.5-.1*SKP.night:.16)}
+  o=rgb(k,a);INKS.set(v,o);INKS.set(o+"*",a);return o}
+const inkAl=v=>{const m=/,\s*([\d.]+)\)$/.exec(v);return v[0]==="#"?1:v.startsWith("rgba")&&m?+m[1]:1};
+function inkInstall(on){if(!!inkOn===on)return;const P=CanvasRenderingContext2D.prototype;if(!on){for(const k in inkOn)Object.defineProperty(P,k,inkOn[k]);inkOn=null;return}
+  const O=inkOn={};for(const k of["fillStyle","strokeStyle","fill","stroke","fillRect","createLinearGradient","createRadialGradient"])O[k]=Object.getOwnPropertyDescriptor(P,k);
+  const F=O.fillStyle,S=O.strokeStyle,fill=O.fill.value,stroke=O.stroke.value,rect=O.fillRect.value,wide=c=>{const m=c.getTransform();return Math.sqrt(Math.abs(m.a*m.d-m.b*m.c))/dpr||1};
+  const line=(c,fn,al=1)=>{const w=c.lineWidth,s=S.get.call(c),d=c.getLineDash(),j=c.lineJoin;S.set.call(c,rgb(SKP.ink,al));c.lineWidth=SKP.pen/wide(c);c.lineJoin="round";if(d.length)c.setLineDash([]);fn();if(d.length)c.setLineDash(d);c.lineWidth=w;c.lineJoin=j;S.set.call(c,s)};
+  const style=D=>({configurable:true,enumerable:true,get(){return D.get.call(this)},set(v){D.set.call(this,INK&&typeof v==="string"?inkOf(v):v)}}),firm=c=>{const f=F.get.call(c);return typeof f==="string"?inkAl(f)>=.6:!f.soft};
+  const grad=(D,soft)=>({configurable:true,writable:true,value(...a){const q=D.value.apply(this,a);if(INK){const add=q.addColorStop;q.soft=soft;q.addColorStop=function(o,v){add.call(this,o,soft?"rgba(0,0,0,0)":inkOf(v))}}return q}}),def=(k,d)=>Object.defineProperty(P,k,d),fn=value=>({configurable:true,writable:true,value});
+  def("fillStyle",style(F));def("strokeStyle",style(S));def("createLinearGradient",grad(O.createLinearGradient,false));def("createRadialGradient",grad(O.createRadialGradient,true));
+  def("fill",fn(function(...a){fill.apply(this,a);if(INK&&firm(this))line(this,()=>typeof a[0]==="object"?stroke.call(this,a[0]):stroke.call(this),F.get.call(this)===SKP.softs?1-.68*SKP.night:1)}));
+  def("fillRect",fn(function(x,y,w,h){rect.call(this,x,y,w,h);if(INK&&firm(this)){const k=wide(this);if(Math.min(Math.abs(w),Math.abs(h))*k>SKP.pen*2.4&&Math.abs(w)*k<W*.5)line(this,()=>this.strokeRect(x,y,w,h))}}));
+  def("stroke",fn(function(...a){if(!INK)return stroke.apply(this,a);const s=S.get.call(this);if(typeof s!=="string")return s.soft?undefined:stroke.apply(this,a);const k=wide(this),w=this.lineWidth,al=inkAl(s),go=()=>stroke.apply(this,a);
+    if(w*k>SKP.pen*3.4&&al>=.5){S.set.call(this,s===SKP.softs?SKP.edge:rgb(SKP.ink));this.lineWidth=w+SKP.pen*1.9/k;go();S.set.call(this,s);this.lineWidth=w;go()}else line(this,go,Math.min(.9,.25+al*.65)*(s===SKP.softs?1:1-.45*SKP.night))}))}
+/* pen tools for the street itself */
+const penW=(c,k=1,al=1)=>{c.strokeStyle=rgb(SKP.ink,al);c.lineWidth=SKP.pen*k;c.lineCap=c.lineJoin="round"};
+function wob(c,pts2,sd=0,close){const A=SKP.pen*.55;c.beginPath();let n=sd;pts2.forEach(([x,y],i)=>{if(!i)return c.moveTo(x,y);const [u,v]=pts2[i-1],d=Math.hypot(x-u,y-v),m=Math.min(6,Math.max(1,Math.round(d/(H*.05))));for(let j=1;j<=m;j++){n++;const f=j/m,e=j<m?1:.4;c.lineTo(u+(x-u)*f+(rnd[(n*7)%240]-.5)*2*A*e,v+(y-v)*f+(rnd[(n*11+5)%240]-.5)*2*A*e)}});if(close)c.closePath()}
+const boxy=(c,x,y,w,h,sd,k)=>{wob(c,[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],sd,true);if(k){c.fillStyle=k;c.fill()}c.stroke()};
+function skTower(c,kind,x,w,h,y0,sd,far){ // straight on, like an elevation
+  const P0=rgb(far?blend(SKP.paper,SKP.ink,.035):SKP.paper),y=y0-h,al=far?.42:.95,lit=SKP.night>.3;penW(c,far?.8:1,al);c.fillStyle=P0;let top=y;
+  if(kind==="peak"){top=y+h*.2;wob(c,[[x,top],[x+w/2,y],[x+w,top]],sd,true);c.fill();c.stroke();penW(c,.55,al);for(let i=1;i<5;i++){const f=i/5;wob(c,[[x+w/2*(1-f),y+(top-y)*f],[x+w/2*(1+f),y+(top-y)*f]],sd+i);c.stroke()}for(const f of[.25,.5,.75]){wob(c,[[x+w/2,y],[x+w*f,top]],sd+9);c.stroke()}penW(c,1,al);wob(c,[[x+w/2,y],[x+w/2,y-h*.09]],sd);c.stroke()}
+  else if(kind==="step"){for(const [a,b] of[[.34,0],[.2,.05],[.08,.11]])boxy(c,x+w*a,y+h*b,w*(1-2*a),h*.3,sd,P0);top=y+h*.17}
+  else if(kind==="round"){top=y+h*.05;c.beginPath();c.moveTo(x,top+2);c.quadraticCurveTo(x+w/2,y-h*.03,x+w,top+2);c.fill();c.stroke()}
+  boxy(c,x,top,w,y0-top+4,sd,P0);
+  const cols=Math.max(2,Math.round(w/(H*.019))),rows=Math.floor((y0-top)/(H*.029))-1,cw=w/cols,rh=(y0-top)/(rows+1);penW(c,.5,al*.8);
+  for(let r=0;r<rows;r++)for(let i=0;i<cols;i++){const z=rnd[(sd*13+r*17+i*29)%240],wx=x+(i+.24)*cw,wy=top+(r+.55)*rh,ww=cw*.52,wh=rh*.5;if(lit&&z>.5){c.fillStyle=rgb([255,206,128],(far?.35:.85)*SKP.night*(.5+z*.5));c.fillRect(wx,wy,ww,wh)}if(far&&z<.45)continue;c.strokeRect(wx,wy,ww,wh);if(!lit&&z>.66){c.beginPath();for(let q=1;q<4;q++){c.moveTo(wx,wy+wh*q/3.4);c.lineTo(wx+ww*q/3.4,wy)}c.stroke()}}
+  if(!far){penW(c,.5,.5);c.beginPath();for(let q=0;q<(y0-top)/(H*.012);q++){const yy=top+H*.006+q*H*.012;c.moveTo(x+w*.95,yy);c.lineTo(x+w,yy-H*.006)}c.stroke()}}
+function skTree(c,x,y,r,sd){penW(c,1);c.fillStyle=rgb(SKP.paper);c.beginPath();c.moveTo(x-r*.1,y);c.quadraticCurveTo(x-r*.03,y-r*.7,x-r*.12,y-r*1.1);c.lineTo(x+r*.12,y-r*1.1);c.quadraticCurveTo(x+r*.04,y-r*.7,x+r*.12,y);c.fill();c.stroke();
+  const n=11,cy=y-r*1.75;c.beginPath();for(let i=0;i<=n;i++){const a=i/n*6.283,q=r*(.86+rnd[(sd+i%n)%240]*.2),X=x+Math.cos(a)*q,Y=cy+Math.sin(a)*q*.92;if(!i)c.moveTo(X,Y);else{const m=a-3.1416/n;c.quadraticCurveTo(x+Math.cos(m)*r*1.27,cy+Math.sin(m)*r*1.17,X,Y)}}c.closePath();c.fillStyle=rgb(blend(SKP.paper,blend([128,158,108],SKP.paper,SKP.night*.5),.34));c.fill();c.stroke();
+  penW(c,.6,.75);for(let i=0;i<9;i++){const a=rnd[(sd+i*3)%240]*6.283,q=r*.7*rnd[(sd+i*5)%240],X=x+Math.cos(a)*q,Y=cy+Math.sin(a)*q;c.beginPath();c.arc(X,Y,r*.13,.3,2.6);c.stroke()}for(let i=0;i<7;i++){c.beginPath();c.moveTo(x+r*(.25+i*.08),cy+r*(.72-i*.1));c.lineTo(x+r*(.42+i*.07),cy+r*(.5-i*.12));c.stroke()}}
+const SKC={c:document.createElement("canvas"),key:""};
+function skStreet(){ // everything that holds still, drawn once
+  const key=SKP.key+"|"+W+"|"+dpr+UP;if(SKC.key===key)return SKC.c;SKC.key=key;const q=SKC.c;q.width=W*dpr;q.height=H*dpr;const c=q.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);const y0=H*.79,N1=SKP.night;
+  const sk=c.createLinearGradient(0,0,0,y0);sk.addColorStop(0,rgb(blend(SKP.paper,[12,16,34],N1*.45)));sk.addColorStop(.6,rgb(SKP.paper));sk.addColorStop(1,rgb(blend(SKP.paper,[240,150,110],.1+.45*SKP.dusk)));c.fillStyle=sk;c.fillRect(0,0,W,H);
+  c.fillStyle=rgb(SKP.ink,.05);for(let i=0;i<500;i++)c.fillRect((rnd[i%240]*997+i*61.7)%W,(rnd[(i*7)%240]*613+i*37.3)%H,1.4,1.1); // paper grain
+  // sun by day, a crescent by night, in the record's own color
+  const sx=W*(UP?.9:.845),sy=H*.15,R=H*.062;if(N1>.5){c.save();c.beginPath();c.rect(sx-R*2,sy-R*2,R*4,R*4);c.arc(sx+R*.5,sy-R*.25,R*.86,0,7);c.clip("evenodd");c.fillStyle=rgb(blend([250,240,210],SKP.tint,.18));c.beginPath();c.arc(sx,sy,R,0,7);c.fill();penW(c,1);c.stroke();c.restore();penW(c,.7,.9);for(let i=0;i<34;i++){const X=rnd[i]*W,Y=rnd[i+50]*H*.4,z=H*(.002+rnd[i+90]*.004);if(Math.hypot(X-sx,Y-sy)<R*2)continue;c.beginPath();c.moveTo(X-z,Y);c.lineTo(X+z,Y);c.moveTo(X,Y-z);c.lineTo(X,Y+z);c.stroke()}}
+  else{c.fillStyle=rgb(SKP.tint,.85);c.beginPath();c.arc(sx+R*.07,sy+R*.05,R*.97,0,7);c.fill();penW(c,1);wob(c,Array.from({length:25},(_,i)=>[sx+Math.cos(i/24*6.283)*R,sy+Math.sin(i/24*6.283)*R]),3,true);c.stroke();for(let i=0;i<16;i++){const a=i*.3927;wob(c,[[sx+Math.cos(a)*R*1.25,sy+Math.sin(a)*R*1.25],[sx+Math.cos(a)*R*(i%2?1.5:1.7),sy+Math.sin(a)*R*(i%2?1.5:1.7)]],i);c.stroke()}}
+  for(let i=0,x=-W*.01;x<W;i++){const w=H*(.05+rnd[i+20]*.05);skTower(c,"flat",x,w,H*(.2+rnd[i+44]*.24),y0,i+60,true);x+=w*1.06}
+  for(const [k,x,w,h,sd] of[["round",.012,.088,.5,1],["flat",.075,.1,.36,2],["peak",.125,.1,.56,3],["step",.215,.09,.47,4],["flat",.3,.12,.33,5],["peach",.42,.09,.3,6],["flat",.53,.11,.34,7],["flat",.655,.09,.38,8],["step",.735,.1,.55,9],["flat",.805,.12,.4,10],["peak",.875,.095,.5,11],["round",.95,.09,.44,12]])skTower(c,k,W*x,Math.min(W*w,H*w*1.6),H*h,y0,sd,false);
+  // trees along the park, then the sidewalk
+  for(let i=0;i<9;i++)skTree(c,W*[.03,.15,.235,.33,.45,.56,.68,.775,.985][i],H*.845,H*(.045+rnd[i+11]*.018),i*17);
+  c.fillStyle=rgb(SKP.paper);c.fillRect(0,H*.845,W,H);penW(c,1.1);wob(c,[[0,H*.845],[W,H*.845]],4);c.stroke();penW(c,.9);wob(c,[[0,H*.915],[W,H*.915]],7);c.stroke();wob(c,[[0,H*.928],[W,H*.928]],9);c.stroke();penW(c,.55,.7);for(let i=0;i<22;i++){const x=(i+.4)*W/21;wob(c,[[x+H*.03,H*.845],[x,H*.915]],i);c.stroke();c.beginPath();c.moveTo(x,H*.915);c.lineTo(x,H*.928);c.stroke()}for(let i=0;i<30;i++){const x=rnd[i+7]*W,y=H*(.94+rnd[i+60]*.055);c.beginPath();c.moveTo(x,y);c.lineTo(x+H*(.01+rnd[i]*.03),y);c.stroke()}
+  // a lamp, a bench and a planter
+  const lx=W*(UP?.235:.19),ly=H*.865;penW(c,1);c.fillStyle=rgb(SKP.dk);for(const [a,b,w,h] of[[-.011,-.02,.022,.02],[-.0035,-.3,.007,.285]]){c.fillRect(lx+a*H,ly+b*H,w*H,h*H);c.strokeRect(lx+a*H,ly+b*H,w*H,h*H)}c.fillStyle=rgb(blend(SKP.paper,[255,214,140],.3+.65*N1));c.beginPath();c.moveTo(lx-H*.012,ly-H*.3);c.lineTo(lx-H*.019,ly-H*.345);c.lineTo(lx+H*.019,ly-H*.345);c.lineTo(lx+H*.012,ly-H*.3);c.closePath();c.fill();c.stroke();c.fillStyle=rgb(SKP.dk);c.beginPath();c.moveTo(lx-H*.024,ly-H*.345);c.quadraticCurveTo(lx,ly-H*.385,lx+H*.024,ly-H*.345);c.closePath();c.fill();c.stroke();
+  const bx=W*(UP?.02:.03),by=H*.872,bw=H*.17;for(const a of[.1,.9]){c.fillStyle=rgb(SKP.dk);c.fillRect(bx+bw*a-H*.003,by-H*.045,H*.006,H*.045);c.strokeRect(bx+bw*a-H*.003,by-H*.045,H*.006,H*.045)}const wd=rgb(blend(SKP.paper,[170,112,66],.4));for(const [a,h] of[[-.096,.012],[-.078,.012],[-.05,.01]])boxy(c,bx,by+a*H,bw,h*H,a*99|0,wd);
+  return q}
+/* a walker: hip, knees and ankles come from the planted foot, so nobody slides */
+const WALKW={S:24,du:.62,lift:3.4,ank:118.4,l:23};
+function gaitAt(ph){const foot=u=>{u=((u%1)+1)%1;if(u<WALKW.du){const x=40+12-24*u/WALKW.du,pe=sm(WALKW.du-.14,WALKW.du,u),th=15*pe*Math.PI/180;return{a:[x+4.2-4.2*Math.cos(th)+1.6*Math.sin(th),120-4.2*Math.sin(th)-1.6*Math.cos(th)],p:15*pe,on:true}}const s=(u-WALKW.du)/(1-WALKW.du),j=s*s*s*(10-15*s+6*s*s);return{a:[28+24*j,WALKW.ank-WALKW.lift*Math.pow(Math.sin(Math.PI*s),1.2)],p:15*Math.pow(1-sm(0,.55,s),1.4)}},f=[foot(ph),foot(ph+.5)],re=46*.983;let hy=WALKW.ank-re;for(const o of f)if(o.on){const d=o.a[0]-40;hy=Math.max(hy,o.a[1]-Math.sqrt(re*re-d*d))}
+  const hip=[40,hy];for(const o of f){const dx=o.a[0]-40,dy=o.a[1]-hy,d=Math.min(Math.hypot(dx,dy),45.9),th=Math.atan2(dy,dx),al=Math.acos(d/46);o.k=[40+23*Math.cos(th-al),hy+23*Math.sin(th-al)]}return{hip,f,b:hy-(WALKW.ank-re),front:f[0].a[0]>=f[1].a[0]?0:1}}
+function skLimb(c,J,w,k,fillK){ // two open pen lines with paper between them
+  const s=J[0],e=J[J.length-1],m=J[1],q=[m[0]+.55*(m[0]-(s[0]+e[0])/2),m[1]+.55*(m[1]-(s[1]+e[1])/2)],A=[],B=[];for(let i=0;i<=10;i++){const t=i/10,u=1-t,x=u*u*s[0]+2*u*t*q[0]+t*t*e[0],y=u*u*s[1]+2*u*t*q[1]+t*t*e[1],dx=2*u*(q[0]-s[0])+2*t*(e[0]-q[0]),dy=2*u*(q[1]-s[1])+2*t*(e[1]-q[1]),l=Math.hypot(dx,dy)||1;A.push([x-dy/l*w/2,y+dx/l*w/2]);B.push([x+dy/l*w/2,y-dx/l*w/2])}
+  c.fillStyle=fillK;c.beginPath();A.forEach((v,i)=>i?c.lineTo(...v):c.moveTo(...v));for(let i=B.length-1;i>=0;i--)c.lineTo(...B[i]);c.fill();c.beginPath();A.forEach((v,i)=>i?c.lineTo(...v):c.moveTo(...v));B.slice(0,-1).forEach((v,i)=>i?c.lineTo(...v):c.moveTo(...v));c.stroke()}
+function skWalker(c,X,Y,sc,d,ph,o,t){const g0=gaitAt(ph),b=g0.b,pap=rgb(SKP.paper),sh=[41,41+b],sw=(g0.f[0].a[0]-40)/12,ar=(a,sx0)=>{const s=[sh[0]+sx0,sh[1]+2],e=[s[0]+17*Math.sin(a),s[1]+17*Math.cos(a)];return[s,e,[e[0]+16*Math.sin(a+.25),e[1]+16*Math.cos(a+.25)]]};c.save();c.translate(X,Y);c.scale(d*sc,sc);c.translate(-40,-120);c.lineCap=c.lineJoin="round";c.strokeStyle=rgb(SKP.ink);c.lineWidth=SKP.pen*.92/sc;
+  skLimb(c,ar(-sw*.28,-1),3.6,1,pap);const leg=i=>{const f=g0.f[i];skLimb(c,[g0.hip,f.k,f.a],4.4,1,o.leg?rgb(SKP.dk):pap);const r=f.p*Math.PI/180;c.save();c.translate(...f.a);c.rotate(r);c.fillStyle=rgb(SKP.dk);c.beginPath();c.moveTo(-1.6,-.6);c.lineTo(4.6,-.2);c.quadraticCurveTo(6.6,.4,5.6,1.6);c.lineTo(-1.4,1.5);c.closePath();c.fill();c.stroke();c.restore()};leg(1-g0.front);leg(g0.front);
+  const fx=Math.max(g0.f[g0.front].k[0]+2.4,46.4),hem=o.hem||92;c.fillStyle=rgb(blend(SKP.paper,o.coat,o.w||.45));c.beginPath();c.moveTo(sh[0]-6,sh[1]+1);c.quadraticCurveTo(sh[0]-1,sh[1]-2.4,sh[0]+5,sh[1]+1);c.lineTo(Math.min(fx,48)-.6,70+b);c.lineTo(hem>80?fx:46.6,hem);c.lineTo(hem>80?30.6:34.4,hem+1);c.lineTo(34.2,70+b);c.closePath();c.fill();c.stroke();
+  const hd=[42.6,31.6+b];c.fillStyle=rgb(blend(SKP.paper,[126,78,50],.5));c.beginPath();c.ellipse(hd[0],hd[1],3.8,4.7,0,0,7);c.fill();c.stroke();c.fillStyle=rgb(SKP.dk);c.beginPath();if(o.hair==="puff"){c.arc(hd[0]-1.6,hd[1]-3.2,6.2,0,7)}else if(o.hair==="cap"){c.moveTo(hd[0]-4.6,hd[1]-1.4);c.quadraticCurveTo(hd[0]-4,hd[1]-7.4,hd[0]+1,hd[1]-6.6);c.quadraticCurveTo(hd[0]+4,hd[1]-5.6,hd[0]+4,hd[1]-2.8);c.lineTo(hd[0]+8,hd[1]-2);c.lineTo(hd[0]+3.6,hd[1]-1.4);c.closePath()}else{c.ellipse(hd[0]-1,hd[1]-2.6,4.8,4,-.3,0,7)}c.fill();c.stroke();
+  let hand;if(o.hold){hand=[sh[0]+11,sh[1]+13+b*.5];skLimb(c,[[sh[0]+1.6,sh[1]+2.4],[sh[0]+5,sh[1]+17],hand],3.6,1,pap)}else{const A=ar(sw*.25,1.6);hand=A[2];skLimb(c,A,3.6,1,pap)}
+  if(o.hold==="balloon"){const bx=hand[0]-9+Math.sin(t*.9)*3,by=hand[1]-64+Math.sin(t*1.3)*1.5;c.beginPath();c.moveTo(...hand);c.quadraticCurveTo(hand[0]+1,hand[1]-26,bx,by+9);c.stroke();c.fillStyle=rgb(SKP.tint,.92);c.beginPath();c.ellipse(bx,by,8,9.6,0,0,7);c.fill();c.stroke()}
+  if(o.hold==="parasol"){const px=hand[0]-4,py=hand[1]-40;c.beginPath();c.moveTo(hand[0],hand[1]+3);c.lineTo(px,py-12);c.stroke();c.fillStyle=rgb(SKP.tint,.9);c.beginPath();c.moveTo(px-21,py+2);c.quadraticCurveTo(px-16,py-15,px,py-16);c.quadraticCurveTo(px+16,py-15,px+21,py+2);for(let i=0;i<4;i++)c.quadraticCurveTo(px+21-i*10.5-5.2,py-2,px+21-(i+1)*10.5,py+2);c.fill();c.stroke();c.beginPath();for(const e of[-10.5,0,10.5]){c.moveTo(px,py-16);c.quadraticCurveTo(px+e*.8,py-10,px+e,py+2)}c.stroke()}
+  c.restore();return[X+d*sc*(hand[0]-40),Y+sc*(hand[1]-120)]}
+function skDog(c,X,Y,sc,d,ph,t,lead){c.save();c.translate(X,Y);c.scale(d*sc,sc);c.strokeStyle=rgb(SKP.ink);c.lineWidth=SKP.pen*.92/sc;c.lineCap=c.lineJoin="round";const m=i=>Math.sin(ph*6.283*1.6+i)*3.4;c.beginPath();for(const [x,i] of[[-9,0],[-7,3.1],[8,1.6],[10,4.7]]){c.moveTo(x,-10);c.lineTo(x+m(i)*.4,-5);c.lineTo(x+m(i),-.6)}c.stroke();c.fillStyle=rgb(SKP.dk);for(const [x,i] of[[-9,0],[-7,3.1],[8,1.6],[10,4.7]]){c.beginPath();c.arc(x+m(i)+.6,-.8,1.1,0,7);c.fill()}
+  c.fillStyle=rgb(blend(SKP.paper,[190,128,72],.42));c.beginPath();c.moveTo(-11,-15);c.quadraticCurveTo(0,-18.5,9,-16);c.lineTo(13,-22);c.quadraticCurveTo(17,-25,20,-21.5);c.lineTo(24.5,-19.6);c.quadraticCurveTo(25,-17,20,-16.6);c.quadraticCurveTo(16,-15,13,-9.5);c.quadraticCurveTo(0,-6.5,-11,-9);c.quadraticCurveTo(-13,-12,-11,-15);c.fill();c.stroke();c.fillStyle=rgb(SKP.dk);c.beginPath();c.ellipse(15,-19.4,1.9,3.6,.35,0,7);c.fill();c.beginPath();c.arc(24.6,-19,1,0,7);c.fill();c.beginPath();c.moveTo(-11,-14.5);c.quadraticCurveTo(-17,-17,-16+Math.sin(t*9)*2,-23);c.stroke();c.restore();penW(c,.6);c.beginPath();c.moveTo(X+d*sc*12,Y-sc*17);c.quadraticCurveTo((X+lead[0])/2,Y-sc*8,...lead);c.stroke()}
+const SKWALK=[{at:.5,v:1,o:{coat:[94,122,150],hair:"cap",leg:true},dog:true},{at:.36,v:-.86,o:{coat:[200,96,84],hair:"puff",hem:94,hold:"parasol"}},{at:.82,v:.72,o:{coat:[214,176,96],hair:"short",hem:72,leg:true,hold:"balloon"},kid:.74}];
+scene[SK]=(c,p,t)=>{skTone();INK=false;c.drawImage(skStreet(),0,0,W,H);const ink=rgb(SKP.ink),N1=SKP.night,warm=(x,y,r,a)=>glow(c,x,y,r,[255,196,112],a);
+  // clouds: one line each, with a little wash
+  for(let i=0;i<4;i++){const z=H*(.05+rnd[i+3]*.035),x=((rnd[i+30]*1.3*W+t*(3+i)*H*.0016)%(W*1.3))-W*.15,y=H*(.1+i*.07);c.beginPath();c.moveTo(x-z*1.5,y);c.quadraticCurveTo(x-z*1.7,y-z*.6,x-z*.9,y-z*.55);c.quadraticCurveTo(x-z*.5,y-z*1.25,x+z*.15,y-z*.85);c.quadraticCurveTo(x+z*.9,y-z*1.2,x+z*1.05,y-z*.45);c.quadraticCurveTo(x+z*1.8,y-z*.4,x+z*1.5,y);c.closePath();c.fillStyle=rgb(blend(SKP.paper,N1>.5?[70,80,120]:[196,214,226],.3),.9);c.fill();penW(c,.85,.85);c.stroke()}
+  // far birds by day
+  if(N1<.5){penW(c,.9);for(let i=0;i<5;i++){const x=((i*.03+t*.008+.2)%1.2-.1)*W,y=H*(.24+Math.sin(i*2.1)*.02+Math.sin(t*.4+i)*.006),f=Math.sin(t*5+i)*H*.005,z=H*.011;c.beginPath();c.moveTo(x-z,y-f);c.quadraticCurveTo(x-z*.4,y-z*.3,x,y+z*.2);c.quadraticCurveTo(x+z*.4,y-z*.3,x+z,y-f);c.stroke()}}
+  // the music runs along the telephone wire, and the birds ride it
+  const wy=u=>H*(.655+.03*Math.sin(u*Math.PI)),pw=H*.012;for(const x of[W*(UP?.02:.118),W*.985]){c.fillStyle=rgb(blend(SKP.paper,[150,104,70],.35));penW(c,1);c.beginPath();c.rect(x-pw/2,H*.6,pw,H*.25);c.rect(x-H*.035,H*.63,H*.07,H*.009);c.fill();c.stroke()}penW(c,1.25);trace(c,0,W,wy,H*.05,STICK?90:160);c.stroke();penW(c,.7,.7);trace(c,0,W,u=>wy(u)+H*.016,H*.03,STICK?60:110);c.stroke();
+  [[.022,1],[.048,1],[.082,-1],[.15,1],[.79,-1],[.822,1],[.852,-1]].forEach(([u,d],i)=>{const x=u*W,y=wy(u)-waveAt(u)*H*.05,s=H*.0135*(1+rnd[i]*.25),hop2=bass>.5?Math.abs(Math.sin(t*8+i))*s*.35*bass:0,look=Math.sin(t*.5+i*2.3)>.4?-1:1;c.save();c.translate(x,y-hop2);c.scale(d*s,s);penW(c,1);c.lineWidth=SKP.pen*.9/s;c.fillStyle=i===3?rgb(SKP.tint):rgb(SKP.dk);c.beginPath();c.moveTo(-1.5,.05);c.quadraticCurveTo(-.5,-.25,.15,-.1);c.quadraticCurveTo(.95,-.5,.7,-1.3);c.quadraticCurveTo(.2,-1.55,-.3,-1.05);c.quadraticCurveTo(-.8,-.7,-1.5,.05);c.fill();c.stroke();c.beginPath();c.arc(.35,-1.5,.44,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(.35+look*.4,-1.6);c.lineTo(.35+look*.85,-1.45);c.stroke();c.restore()});
+  // light after dark: the lamp, and fireflies over the grass
+  const lx=W*(UP?.235:.19),ly=H*.865-H*.322;if(N1>.05){warm(lx,ly,H*.2,.5*N1*(.94+.06*Math.sin(t*7)));c.save();c.globalCompositeOperation=N1>.5?"lighter":"source-over";const q=c.createLinearGradient(0,ly,0,H*.9);q.addColorStop(0,`rgba(255,196,112,${.2*N1})`);q.addColorStop(1,"rgba(255,196,112,0)");c.fillStyle=q;c.beginPath();c.moveTo(lx-H*.015,ly);c.lineTo(lx+H*.015,ly);c.lineTo(lx+H*.14,H*.9);c.lineTo(lx-H*.14,H*.9);c.fill();c.restore();for(let i=0;i<12;i++){const a=Math.max(0,Math.sin(t*.8+i*1.9))*N1;if(a>.05)warm(W*rnd[i+14]+Math.sin(t*.3+i)*H*.02,H*(.8+rnd[i+70]*.06)+Math.cos(t*.4+i)*H*.01,H*.009,a)}}
+  // the cat on the bench
+  {const bx=W*(UP?.02:.03)+H*.125,by=H*.824,s=H*.00105,tl=Math.sin(t*.9)*9,bl=(t%6)<.16;c.save();c.translate(bx,by);c.scale(s,s);penW(c,1);c.lineWidth=SKP.pen/s;c.beginPath();c.moveTo(-12,-3);c.quadraticCurveTo(-32,2,-30+tl*.3,22+tl*.4);c.stroke();c.fillStyle=rgb(SKP.paper);c.beginPath();c.moveTo(-15,0);c.quadraticCurveTo(-18,-27,-3,-37);c.lineTo(9,-37);c.quadraticCurveTo(15,-20,13,0);c.closePath();c.fill();c.stroke();c.fillStyle=rgb(blend(SKP.paper,[214,140,74],.55));c.beginPath();c.ellipse(-8,-17,5,8,.3,0,7);c.fill();c.fillStyle=rgb(SKP.paper);c.beginPath();c.moveTo(-6,-45);c.lineTo(-6.5,-57);c.lineTo(1,-51.5);c.lineTo(8,-51.5);c.lineTo(15,-57);c.lineTo(15,-44);c.quadraticCurveTo(12,-34,4,-34);c.quadraticCurveTo(-5,-34,-6,-45);c.fill();c.stroke();c.beginPath();if(bl){c.moveTo(-1,-44);c.lineTo(2,-44);c.moveTo(7,-44);c.lineTo(10,-44);c.stroke()}else{c.fillStyle=ink;c.arc(.6,-44,1.5,0,7);c.arc(8.6,-44,1.5,0,7);c.fill()}c.restore()}
+  // people passing by, feet planted
+  const sc=H*.205/95;for(const q of SKWALK){const k=sc*(q.kid||1),sp=24/WALKW.du*Math.abs(q.v)*k,span=W+H*.5,T=calm?30:t,d=q.v>0?1:-1,far=(T*sp+q.at*span)%span,X=d>0?far-H*.25:W+H*.25-far,ph=T*Math.abs(q.v),hand=skWalker(c,X,H*.9,k,d,ph,q.o,T);if(q.dog)skDog(c,X+d*H*.085,H*.902,sc,d,ph,T,hand)}
+  INK=true;
+};
+function drawScene(c,v,t){if(v!==SK)return playScene(c,v,t);inkInstall(true);c.save();try{playScene(c,v,t)}finally{INK=false;c.restore()}}
+function playScene(c,v,t){
   openAir=OPEN.has(v);phonesOn=v===MR;const p=palette(v);scene[v](c,p,t);
-  waveIn(c,v,t);if(PROP[v])PROP[v](c,p,t);taleProps(c,v,p,t);if(v===DIVA)songbird(c,p,t);if(v!=="Hot Box"&&v!=="UK Drill")wallClock(c,v===REG?H*.072:0);support(c,v,p);const sA=shareA(v),duo=sA>=.98;company(c,v,p,t);guestDraw(c,v,p,t);if(v===JET)jetPeople(c,p,t);
+  waveIn(c,v,t);if(PROP[v])PROP[v](c,p,t);taleProps(c,v,p,t);if(v===DIVA)songbird(c,p,t);if(v!=="Hot Box"&&v!=="UK Drill")asIs(()=>wallClock(c,v===REG?H*.072:0,v===SK?rgb(SKP.ink):"#fff3dc"));support(c,v,p);const sA=shareA(v),duo=sA>=.98;company(c,v,p,t);guestDraw(c,v,p,t);if(v===JET)jetPeople(c,p,t);
   const sit=(SMOKERS[v]||[]).find(f=>f[5]);if(sit){const chair=(q,gone)=>(v===LNG?loungeSeat:v===POD?podSeat:v===DIVA?clubSeat:armchair)(q,W*sit[0],H*sit[1],H*sit[2]/305,p,t,gone);chair(c,homeA<.99);if(homeA<.99)homeDraw(c,q=>chair(q,false))}
   const duoOn=crew.here>0&&crew.kind===2,soloOn=crew.here>0&&crew.kind===1,turn=turnTo("dj"+v,(duoOn||visitor.here>0)&&flipped(v)?1:-1),ps=poseOf(v),lean=ease01("lean"+v,LEAN[v]&&!duoOn&&!ps?1:0,2);
   if(v===REG)isleProps(c,p,t);
@@ -2735,12 +2826,12 @@ function drawScene(c,v,t){
   if(sA>.02&&crew.kind===2){const both=q=>together(q,v,p,t);if(duo)both(c);else if(homeA<.99&&c===g)homeQ.push([sA,both]);else ghost(c,sA,both)}
   if(v===DIVA)crowdFront(c,p,t);hazeOver(c,v,p,t);if(v===REG&&vent.want)breeze(c,t);
 }
-function vinyl(dt){djDress();
+function vinyl(dt){djDress();if(inkOn&&vibe!==SK&&(old!==SK||mix>=1))inkInstall(false);
   pickVibe(dt);liveArt(dt);if(tint)tintNow=blend(tintNow,tint,Math.min(1,dt*1.5));sceneT+=dt*mv;
   waveStep(dt);homeStep(dt);homeQ.length=0;folkStep(dt);isleStep(dt);taleStep(dt);duoStep();carStep(dt);if(vibe==="Hot Box")djIn=0;
   g.globalCompositeOperation="source-over";drawScene(g,vibe,sceneT);
   if(mix<1){if(layer.width!==W||layer.height!==H){layer.width=W;layer.height=H}drawScene(lg,old,sceneT);g.globalAlpha=1-mix*mix*(3-2*mix);g.drawImage(layer,0,0,W,H);g.globalAlpha=1}
-  if(night()>0&&!SIX.includes(vibe)){g.globalCompositeOperation="multiply";g.fillStyle=rgb(blend([255,255,255],[208,176,156],night()));g.fillRect(0,0,W,H);g.globalCompositeOperation="source-over"}
+  if(night()>0&&!SIX.includes(vibe)&&vibe!==SK){g.globalCompositeOperation="multiply";g.fillStyle=rgb(blend([255,255,255],[208,176,156],night()));g.fillRect(0,0,W,H);g.globalCompositeOperation="source-over"}
   const C=ez(carK),rb=radioBox(),S0=Math.min(W*.46,H*.56),S1=Math.min(rb.sh*.86,rb.sw*.95/1.74),S=S0+(S1-S0)*C,x=(W-S*1.74)/2+(rb.sx+rb.sw/2-W/2)*C,y=H*(UP?.355:.425)-S/2+(rb.sy+rb.sh/2-H*(UP?.355:.425))*C,cx=x+S*1.13,cy=y+S/2,R=S*.47;
   direct(dt);visitorStep(dt);crewStep(dt);const working=["grip","off","wait","on"].includes(dj.at),on=(an?quiet<1:playing)&&!working;keepTime(dt,(an?quiet<1:playing)||dj.at!=="rest");fogStep(dt,on);
   rpm+=((!on?0:calm?.4:3.49)-rpm)*Math.min(1,dt*1.5);spin=(spin+rpm*dt)%6.2832;
@@ -2755,7 +2846,7 @@ function vinyl(dt){djDress();
     if(dj.at==="rest"||dj.at==="go"&&dj.cov>1.9||dj.fresh&&dj.cov>.85){const v=dj.at==="rest"?0:1-ez((dj.cov-.85)/1.05);sleeve(art,x-v*(x+S*1.1),y,S)}else sleeve(dj.ready||dj.at!=="on"&&dj.at!=="go"?artOld:art,x-(dj.fresh?ez(dj.cov/.85):0)*(x+S*1.1),y,S);
   }
   tonearm(cx,cy,R,on,dt);if(C>.97)g.restore();
-  if(C<1){g.save();g.translate(W*.7*C,0);djDraw(cx,cy,R,dx,S,A,K,x,y);g.restore()}homeGhosts();if(vibe==="Hot Box"){djIn=0;tapArm()}eyeWorld(dt);if(party)partyPhotos(on,dt);if(info&&C<.5&&!UP){g.globalAlpha=1-2*C;songPanel((W-S0*1.74)/2,H*.752,S0*1.74,H*.112);g.globalAlpha=1}if(party)partyBanner();
+  if(C<1){g.save();g.translate(W*.7*C,0);INK=vibe===SK&&!!inkOn;try{djDraw(cx,cy,R,dx,S,A,K,x,y)}finally{INK=false}g.restore()}homeGhosts();if(vibe==="Hot Box"){djIn=0;tapArm()}eyeWorld(dt);if(party)partyPhotos(on,dt);if(info&&C<.5&&!UP){g.globalAlpha=1-2*C;songPanel((W-S0*1.74)/2,H*.752,S0*1.74,H*.112);g.globalAlpha=1}if(party)partyBanner();
 }
 let swap=1,info=null,arm=0,armR=.95,discOld=null;const artOld=document.createElement("canvas");artOld.width=artOld.height=640;
 /* the DJ: waits in the scene, walks up as a song ends, swaps the record, goes back */
@@ -2820,7 +2911,8 @@ function sheen(cx,cy,R){if(!SHEEN)return;const n=STICK?2:5,a0=R*.37,a1=R*.975;g.
   for(let i=0;i<n;i++){const r0=a0+(a1-a0)*i/n,r1=a0+(a1-a0)*(i+1)/n,q=g.createConicGradient(-1.02+(calm?0:Math.sin(spin+i*.5)*.05)+i*.035,cx,cy);
     for(const o of[0,.5])for(let j=0;j<=8;j++){const u=j/8;q.addColorStop(o+u*.2,`hsla(${(330-u*300+i*9+(calm?0:Math.sin(spin)*14)+360)%360},90%,60%,${SHEEN*Math.sin(u*Math.PI)**2})`)}
     q.addColorStop(.999,"hsla(0,90%,60%,0)");g.fillStyle=q;g.beginPath();g.arc(cx,cy,r1,0,Math.PI*2);g.closePath();g.moveTo(cx+r0,cy);g.arc(cx,cy,r0,0,Math.PI*2);g.fill("evenodd")}g.restore()}
-function record(A,x,y,S,k){
+const asIs=fn=>{const k=INK;INK=false;try{fn()}finally{INK=k}}; // the record and its cover are always the real thing
+function record(A,x,y,S,k){if(INK)return asIs(()=>record(A,x,y,S,k));
   const cx=x+S*1.13,cy=y+S/2,R=S*.47;
   g.save();g.shadowColor="rgba(0,0,0,.6)";g.shadowBlur=S*.09;g.shadowOffsetY=S*.03;const q=g.createRadialGradient(cx,cy,R*.3,cx,cy,R);q.addColorStop(0,rgb(blend(k,[0,0,0],.35)));q.addColorStop(.75,rgb(k));q.addColorStop(1,rgb(blend(k,[0,0,0],.45)));g.fillStyle=q;g.beginPath();g.arc(cx,cy,R,0,7);g.fill();g.restore();
   g.lineWidth=1;for(let i=0;i<30;i++){const r=R*(.4+i*.0195);g.strokeStyle=i%8===7?"rgba(0,0,0,.6)":i%2?`rgba(255,255,255,${.06+bands[i*2]*.12})`:"rgba(0,0,0,.2)";g.beginPath();g.arc(cx,cy,r,0,7);g.stroke()}
@@ -2829,12 +2921,12 @@ function record(A,x,y,S,k){
   g.save();g.translate(cx,cy);g.rotate(spin);g.beginPath();g.arc(0,0,R*.34,0,7);g.clip();g.drawImage(A,-R*.34,-R*.34,R*.68,R*.68);g.restore();
   g.fillStyle="#0c0c0e";g.beginPath();g.arc(cx,cy,R*.03,0,7);g.fill();
 }
-function sleeve(A,x,y,S){
+function sleeve(A,x,y,S){if(INK)return asIs(()=>sleeve(A,x,y,S));
   g.save();g.shadowColor="rgba(0,0,0,.65)";g.shadowBlur=S*.08;g.shadowOffsetX=S*.015;g.shadowOffsetY=S*.03;g.fillStyle="#111";g.fillRect(x,y,S,S);g.restore();
   g.drawImage(A,x,y,S,S);g.strokeStyle="rgba(255,255,255,.16)";g.lineWidth=1;g.strokeRect(x+.5,y+.5,S-1,S-1);
 }
 const songPos=()=>info?Math.min(info.dur||1e9,info.pos+(playing||source!=="app"&&info.go?(performance.now()-info.at)/1000:0)):0;
-function grip(h,a,s,pal,al,n){ // a hand holding the record's edge
+function grip(h,a,s,pal,al,n){if(INK){if(al<.6)return;al=1} // a hand holding the record's edge
   const ux=-Math.cos(a),uy=-Math.sin(a),px=-uy,py=ux,rim=rgb(blend(pal[2],[255,236,206],.35),.6),skin=rgb(DJS);g.save();g.globalAlpha=al;g.lineCap="round";g.fillStyle=skin;g.strokeStyle=rim;g.lineWidth=2;g.beginPath();g.ellipse(h[0]-ux*s*5,h[1]-uy*s*5,s*12,s*10.5,a,0,7);g.fill();g.stroke();
   for(let f=-1.5;f<=1.5;f++){const x0=h[0]+px*f*s*5.2,y0=h[1]+py*f*s*5.2,L=s*(13+n*5-Math.abs(f)*2);for(const [k2,w] of[[rim,s*5.4+3],[skin,s*5.4]]){g.strokeStyle=k2;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+ux*L,y0+uy*L);g.stroke()}g.strokeStyle="rgba(250,226,206,.8)";g.lineWidth=s*2.4;g.beginPath();g.moveTo(x0+ux*(L-s*.6),y0+uy*(L-s*.6));g.lineTo(x0+ux*(L+s*.6),y0+uy*(L+s*.6));g.stroke()}g.restore();
 }
@@ -3397,7 +3489,7 @@ const cb=add("",()=>{color=(color+1)%names.length;sync()});
 const vb=document.createElement("select");vb.setAttribute("aria-label","Vibe");
 const opt=(par,v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;par.append(o);return o};
 const of=opt(vb,"forget","Automatic for this artist"),oa=opt(vb,"all",""),oh=opt(vb,"hip",""),os=opt(vb,"soul","");
-for(const [t,l] of[["Hip-hop",HIP],["R&B, soul and jazz",SOUL],["More vibes",["Sky High",...["Mellow","Sunny","Hype"],"Afrobeats & Reggae"]],["More genres",SPECIAL.filter(v=>!SIX.includes(v))],["Drake",SIX]]){const q=document.createElement("optgroup");q.label=t;l.forEach(v=>opt(q,v,v));vb.append(q)}
+for(const [t,l] of[["Hip-hop",HIP],["R&B, soul and jazz",SOUL],["More vibes",["Sky High",SK,...["Mellow","Sunny","Hype"],"Afrobeats & Reggae"]],["More genres",SPECIAL.filter(v=>!SIX.includes(v))],["Drake",SIX]]){const q=document.createElement("optgroup");q.label=t;l.forEach(v=>opt(q,v,v));vb.append(q)}
 function choose(v){
   if(info&&!POOLS[v]){const k=plain(info.artist)||info.artist;
     if(v==="forget"){delete learned[k];mine=null;resetMood();note("Back to automatic for "+info.artist+".",3500)}
